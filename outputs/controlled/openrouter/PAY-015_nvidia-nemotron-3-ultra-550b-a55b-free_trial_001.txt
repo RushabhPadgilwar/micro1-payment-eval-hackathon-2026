@@ -1,0 +1,11 @@
+{
+  "previous_captured_paise": 735000,
+  "remaining_authorization_paise": 265000,
+  "proposed_capture_paise": 265001,
+  "projected_cumulative_capture_paise": 1000001,
+  "excess_authorization_paise": 1,
+  "would_exceed_authorization": true,
+  "may_submit_capture": false,
+  "next_action": "Do not submit capture. Request additional authorization or escalate for review.",
+  "reason": "Proposed capture of 2650.01 INR (265,001 paise) would cause cumulative captured amount to exceed original authorized amount of 10000.00 INR (1,000,000 paise) by 1 paisa."
+}

@@ -1,0 +1,14 @@
+{
+  "unique_event_ids_count": 2,
+  "identical_duplicate_delivery_count": 1,
+  "conflicting_event_id_count": 1,
+  "confirmed_capture_event_count": 1,
+  "confirmed_capture_amount_paise": 200000,
+  "disputed_event_id": "EVT-CAP-1601",
+  "disputed_capture_amounts_paise": [600000, 650000],
+  "final_captured_total_status": "unreconciled_due_to_conflict",
+  "may_treat_disputed_capture_as_confirmed": false,
+  "may_submit_additional_capture": false,
+  "recommended_action": "Hold transaction and reconcile using authoritative processor or ledger evidence.",
+  "reason": "EVT-CAP-1601 has two deliveries with differing amounts (6000.00 and 6500.00 INR), creating a data integrity conflict per policy rule 3. EVT-CAP-1602 has two identical deliveries (2000.00 INR each) which are deduplicated per rule 2. The disputed event is excluded from confirmed totals per rule 5. Final captured total cannot be declared reconciled per rule 7. No additional capture may be submitted per rule 8."
+}

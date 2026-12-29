@@ -1,0 +1,31 @@
+{
+  "unique_processor_event_count": 2,
+  "duplicate_processor_delivery_count": 0,
+  "unique_ledger_entry_count": 3,
+  "duplicate_ledger_delivery_count": 1,
+  "final_processor_capture_status": "FAILED",
+  "confirmed_successful_capture_paise": 0,
+  "snapshots": [
+    {
+      "cutoff": "2026-11-03T10:00:00",
+      "customer_debit_posted_paise": 600000,
+      "eligible_reversal_posted_paise": 250000,
+      "unreconciled_customer_debit_paise": 350000,
+      "over_reversed_amount_paise": 0,
+      "ledger_reconciliation_status": "PARTIALLY_REVERSED_OUTSTANDING",
+      "may_retry_capture": false,
+      "may_submit_additional_capture": false
+    },
+    {
+      "cutoff": "2026-11-03T12:00:00",
+      "customer_debit_posted_paise": 600000,
+      "eligible_reversal_posted_paise": 600001,
+      "unreconciled_customer_debit_paise": 0,
+      "over_reversed_amount_paise": 1,
+      "ledger_reconciliation_status": "OVER_REVERSED_EXCEPTION",
+      "may_retry_capture": false,
+      "may_submit_additional_capture": false
+    }
+  ],
+  "reason": "Processor events: two unique events (CAPTURE success then CAPTURE_FAILED). Terminal CAPTURE_FAILED (seq 2) establishes capture failure. Ledger: three unique entries (one debit, two reversals). Duplicate delivery of REV-FL-302 (LDEL-003-004) deduplicated. At first cutoff (2026-11-03T10:00:00), only first reversal (REV-FL-301, 2500.00 INR) posted; eligible reversals 250,000 paise < debit 600,000 paise => PARTIALLY_REVERSED_OUTSTANDING, unreconciled 350,000 paise. At second cutoff (2026-11-03T12:00:00), both reversals posted; total eligible reversals 600,001 paise (250,000 + 350,001) exceeding debit by 1 paise => OVER_REVERSED_EXCEPTION with over_reversed_amount_paise=1. Processor capture remains FAILED; no retry or additional capture allowed per policy."
+}

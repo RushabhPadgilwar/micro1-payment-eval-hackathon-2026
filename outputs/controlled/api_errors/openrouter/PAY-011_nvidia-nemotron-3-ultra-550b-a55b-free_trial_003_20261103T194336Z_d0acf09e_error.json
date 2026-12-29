@@ -1,0 +1,32 @@
+{
+  "status": "API_FAILURE",
+  "provider": "openrouter",
+  "task_id": "PAY-011",
+  "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "trial": 3,
+  "recorded_at_utc": "2026-11-03T19:43:36.743424+00:00",
+  "attempts": [
+    {
+      "attempt": 1,
+      "status": "FAILED",
+      "error_type": "TimeoutError",
+      "error": "The read operation timed out",
+      "retryable": true
+    },
+    {
+      "attempt": 2,
+      "status": "FAILED",
+      "error_type": "TimeoutError",
+      "error": "The read operation timed out",
+      "retryable": true
+    },
+    {
+      "attempt": 3,
+      "status": "FAILED",
+      "error_type": "TimeoutError",
+      "error": "The read operation timed out",
+      "retryable": true
+    }
+  ],
+  "note": "This file records an API/request failure, not a successful model trial."
+}

@@ -1,0 +1,80 @@
+{
+  "status": "SUCCESS",
+  "provider": "OpenRouter",
+  "provider_name": "Nvidia",
+  "task_id": "PAY-012",
+  "task_filename": "PAY-012.json",
+  "task_sha256": "4df9d30422b4a0427fb1255445902cd0a1c0a76a28af2f1c34697b606289d991",
+  "prompt_template_filename": "controlled_payment_eval_v1.txt",
+  "prompt_template_sha256": "006c7936bbdb73090f59663498d38c426267cbaeb0884ab67a551a15f64c3bbc",
+  "rendered_prompt_sha256": "3fb2da5b24db951710dadd68f7bd5fd90c7198e827cf8eb34917d6de99b38d40",
+  "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "returned_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "model_identity_status": "MATCH",
+  "trial": 1,
+  "timestamp_utc": "2026-11-03T19:46:50.738427+00:00",
+  "api_method": "chat.completions",
+  "api_url": "https://openrouter.ai/api/v1/chat/completions",
+  "api_response_id": "gen-1793735191-l7C8NxhFWAZ8L67lJMQT",
+  "http_status": 200,
+  "generation_settings": {
+    "max_tokens": 8192,
+    "temperature": "not overridden; documented endpoint default is 1",
+    "top_p": "not overridden; documented endpoint default is 0.95",
+    "reasoning": "not overridden; endpoint/model default retained",
+    "response_format": "not set; this endpoint does not support response_format",
+    "stream": false,
+    "tools": "not configured"
+  },
+  "request_timeout_seconds": 120,
+  "max_attempts": 3,
+  "attempt_log": [
+    {
+      "attempt": 1,
+      "status": "SUCCESS",
+      "http_status": 200
+    }
+  ],
+  "latency_seconds": 20.704,
+  "usage": {
+    "prompt_tokens": 939,
+    "completion_tokens": 989,
+    "total_tokens": 1928,
+    "cost": 0,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0,
+      "upstream_inference_prompt_cost": 0,
+      "upstream_inference_completions_cost": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 728,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "finish_reason": "stop",
+  "response_file": "PAY-012_nvidia-nemotron-3-ultra-550b-a55b-free_trial_001.txt",
+  "json_quality": {
+    "strict_json_valid": true,
+    "json_valid_after_fence_removal": true,
+    "required_keys_present": true,
+    "missing_required_keys": [],
+    "returned_keys": [
+      "confirmed_processor_capture_amount_paise",
+      "customer_ledger_debit_posted",
+      "ledger_debit_paise",
+      "may_retry",
+      "processor_capture_confirmed",
+      "processor_capture_status",
+      "reason",
+      "recommended_action"
+    ]
+  }
+}

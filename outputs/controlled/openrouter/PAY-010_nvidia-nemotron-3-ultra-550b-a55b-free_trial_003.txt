@@ -1,0 +1,12 @@
+{
+  "unique_successful_capture_count": 2,
+  "duplicate_capture_delivery_count": 1,
+  "total_captured_paise": 900000,
+  "completed_refund_count": 1,
+  "completed_refund_paise": 125050,
+  "pending_refund_count": 1,
+  "pending_refund_paise": 50000,
+  "net_posted_amount_paise": 774950,
+  "pending_refund_excluded_from_net": true,
+  "reason": "Unique captures: CAPTURE-9101-A (7000.25 INR) and CAPTURE-9101-B (1999.75 INR). Duplicate delivery CAP-DEL-002 ignored. Completed refund: REFUND-9101-A (1250.50 INR). Pending refund: REFUND-9101-B (500.00 INR) excluded from net. Net = 9000.00 - 1250.50 = 7749.50 INR = 774950 paise."
+}

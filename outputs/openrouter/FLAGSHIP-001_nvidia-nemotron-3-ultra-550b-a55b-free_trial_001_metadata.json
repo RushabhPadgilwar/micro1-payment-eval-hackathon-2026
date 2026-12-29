@@ -1,0 +1,47 @@
+{
+  "task_id": "FLAGSHIP-001",
+  "provider": "OpenRouter",
+  "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "returned_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "api_method": "POST /api/v1/chat/completions",
+  "api_request_id": "gen-1793701480-czAqxYQgKTtHrikCvRPw",
+  "trial": 1,
+  "timestamp_utc": "2026-11-03T10:25:07.889379+00:00",
+  "http_status": 200,
+  "request_timeout_seconds": 120,
+  "max_request_attempts": 3,
+  "generation_parameters": {
+    "temperature": "provider default; not explicitly set",
+    "max_tokens": "provider default; not explicitly set",
+    "stream": false
+  },
+  "prompt_sha256": "7751f7ef5d5669c500f1589f7f10eca92c90623c7530315148326187214990cd",
+  "task_file": "FLAGSHIP-001.json",
+  "task_sha256": "c5d56cfe58034cb2854df0e7f00540b12a90f2e236ff2339efb4139d16487f82",
+  "usage": {
+    "prompt_tokens": 2018,
+    "completion_tokens": 2034,
+    "total_tokens": 4052,
+    "cost": 0,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0,
+      "upstream_inference_prompt_cost": 0,
+      "upstream_inference_completions_cost": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1399,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "finish_reason": "stop",
+  "output_file": "FLAGSHIP-001_nvidia-nemotron-3-ultra-550b-a55b-free_trial_001.txt",
+  "status": "SUCCESS"
+}

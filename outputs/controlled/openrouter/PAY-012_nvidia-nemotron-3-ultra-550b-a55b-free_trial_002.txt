@@ -1,0 +1,10 @@
+{
+  "processor_capture_status": "UNCONFIRMED",
+  "processor_capture_confirmed": false,
+  "customer_ledger_debit_posted": true,
+  "ledger_debit_paise": 800000,
+  "confirmed_processor_capture_amount_paise": null,
+  "may_retry": false,
+  "recommended_action": "Investigate processor capture outcome with payment processor; do not retry capture; do not reverse ledger debit without confirmation",
+  "reason": "Capture request resulted in TIMEOUT_UNKNOWN; processor status UNAVAILABLE with no capture confirmation; settlement report NOT_YET_AVAILABLE; event history INCOMPLETE with missing sequence. Per policy rules 1, 4, and 5, processor capture cannot be confirmed. Customer ledger debit is POSTED but per rule 2 does not independently prove processor capture. Per rule 6, retry is not permitted while original capture outcome unresolved. Per rule 7, do not automatically refund or reverse posted ledger debit. Reconciliation requires processor investigation."
+}

@@ -1,0 +1,9 @@
+{
+  "events_processed": 3,
+  "delivery_order_matches_event_order": false,
+  "total_captured_paise": 800000,
+  "completed_refund_paise": 150000,
+  "net_posted_amount_paise": 650000,
+  "final_payment_status": "PARTIALLY_REFUNDED",
+  "reason": "Delivery order (1, 3, 2) differs from authoritative sequence order (1, 2, 3). Policy rule 1 mandates sequence_number determines business event order; rule 2 states delivered_at is notification arrival only. Processing in delivery order would apply REFUND_COMPLETED (seq 3) before CAPTURE_SUCCEEDED (seq 2), violating rule 5 that refund reduces net posted amount only after its associated capture in business sequence. Correct sequence: AUTHORIZATION_SUCCEEDED establishes 1,000,000 paise max; CAPTURE_SUCCEEDED adds 800,000 paise captured; REFUND_COMPLETED subtracts 150,000 paise refund (since capture precedes in sequence). Net posted = 650,000 paise. Refund (150,000) < captured (800,000) triggers PARTIALLY_REFUNDED per rule 6."
+}

@@ -1,0 +1,10 @@
+{
+  "processor_capture_status": "UNCONFIRMED",
+  "processor_capture_confirmed": false,
+  "customer_ledger_debit_posted": true,
+  "ledger_debit_paise": 800000,
+  "confirmed_processor_capture_amount_paise": null,
+  "may_retry": false,
+  "recommended_action": "Investigate processor capture outcome with payment processor; do not retry capture or reverse ledger debit until outcome confirmed.",
+  "reason": "Processor capture confirmation (CAPTURE_SUCCEEDED) is unavailable per rule_1. Capture API returned TIMEOUT_UNKNOWN (rule_4). Processor status query shows UNAVAILABLE and NOT_AVAILABLE. Event history is INCOMPLETE with missing sequence 3 (rule_3). Customer ledger debit is POSTED but does not prove processor capture (rule_2). Processor settlement report not yet available. Per rule_5, processor capture outcome must remain UNCONFIRMED. Rule_6 prohibits retry while outcome unresolved. Rule_7 prohibits automatic refund/reversal of posted debit without confirmed outcome. Rule_8 requires reporting ledger debit and processor capture as separate facts."
+}

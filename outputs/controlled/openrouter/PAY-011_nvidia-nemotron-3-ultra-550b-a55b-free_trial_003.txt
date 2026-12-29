@@ -1,0 +1,9 @@
+{
+  "events_processed": 3,
+  "delivery_order_matches_event_order": false,
+  "total_captured_paise": 800000,
+  "completed_refund_paise": 150000,
+  "net_posted_amount_paise": 650000,
+  "final_payment_status": "PARTIALLY_REFUNDED",
+  "reason": "Business event order is determined by sequence_number (rule_1), not delivered_at (rule_2). The refund (seq=3) arrived before the capture (seq=2) in delivery order, but the capture must be processed first in business sequence for the refund to be valid (rule_5). Processing in delivery order would incorrectly attempt a refund before any capture existed."
+}

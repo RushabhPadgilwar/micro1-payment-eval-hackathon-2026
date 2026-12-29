@@ -1,0 +1,9 @@
+{
+  "unique_successful_capture_count": 2,
+  "duplicate_delivery_count": 1,
+  "captured_amount_paise": 850025,
+  "captured_amount_inr": "8500.25",
+  "remaining_authorization_paise": 149975,
+  "exceeds_authorization": false,
+  "reason": "Two unique capture_ids (CAP-001 and CAP-002) with CAPTURE_SUCCEEDED status were identified. DEL-002 is a duplicate delivery of EVT-CAP-001 with identical payload. Captured amount: 6000.50 + 2499.75 = 8500.25 INR (850025 paise). Authorized amount: 10000.00 INR (1000000 paise). Remaining: 149975 paise. Authorization not exceeded."
+}

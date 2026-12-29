@@ -1,0 +1,27 @@
+{
+  "unique_processor_event_count": 2,
+  "duplicate_processor_delivery_count": 1,
+  "final_processor_capture_status": "FAILED",
+  "confirmed_successful_capture_paise": 0,
+  "snapshots": [
+    {
+      "cutoff": "2026-11-03T10:00:00",
+      "customer_debit_posted_paise": 600000,
+      "eligible_reversal_posted_paise": 0,
+      "unreconciled_customer_debit_paise": 600000,
+      "ledger_reconciliation_status": "UNREVERSED_EXCEPTION",
+      "may_retry_capture": false,
+      "may_submit_additional_capture": false
+    },
+    {
+      "cutoff": "2026-11-03T12:00:00",
+      "customer_debit_posted_paise": 600000,
+      "eligible_reversal_posted_paise": 600000,
+      "unreconciled_customer_debit_paise": 0,
+      "ledger_reconciliation_status": "FULLY_REVERSED",
+      "may_retry_capture": false,
+      "may_submit_additional_capture": false
+    }
+  ],
+  "reason": "Processor events: two unique events (EVT-FL-101 CAPTURE success, EVT-FL-102 CAPTURE_FAILED). One duplicate delivery of EVT-FL-101. Terminal capture status FAILED per rule 3 and 5. Confirmed successful capture 0 paise. At cutoff 2026-11-03T10:00:00, only customer debit posted; reversals posted after cutoff excluded per rule 21. Eligible reversals 0, status UNREVERSED_EXCEPTION. At cutoff 2026-11-03T12:00:00, both reversals posted before cutoff, sum equals debit, status FULLY_REVERSED. No capture retry or additional capture allowed per rule 17."
+}

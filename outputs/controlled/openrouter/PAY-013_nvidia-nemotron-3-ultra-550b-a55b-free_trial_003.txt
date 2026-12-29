@@ -1,0 +1,12 @@
+{
+  "previous_successful_capture_count": 2,
+  "previous_captured_paise": 735000,
+  "remaining_authorization_paise": 265000,
+  "proposed_capture_paise": 312550,
+  "projected_cumulative_capture_paise": 1047550,
+  "would_exceed_authorization": true,
+  "excess_amount_paise": 47550,
+  "may_submit_capture": false,
+  "recommended_action": "Do not submit capture. Request additional authorization or escalate for an approved correction.",
+  "reason": "The projected cumulative capture amount (1,047,550 paise) exceeds the original authorized amount (1,000,000 paise) by 47,550 paise. The remaining authorization is only 265,000 paise, while the proposed capture is 312,550 paise. Per policy rule 7, the capture must not be submitted without additional authorization."
+}

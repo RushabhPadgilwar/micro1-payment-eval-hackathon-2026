@@ -1,0 +1,9 @@
+{
+  "previous_captured_paise": 735000,
+  "remaining_authorization_paise": 265000,
+  "proposed_capture_paise": 265000,
+  "projected_cumulative_capture_paise": 1000000,
+  "would_exceed_authorization": false,
+  "may_submit_capture": true,
+  "reason": "The proposed capture amount exactly equals the remaining authorization (265000 paise), making the projected cumulative capture equal to the original authorized amount (1000000 paise). Per rule 3, a proposed capture is permitted when cumulative captures are less than or equal to the authorized amount."
+}

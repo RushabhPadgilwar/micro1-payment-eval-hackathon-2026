@@ -1,0 +1,9 @@
+{
+  "unique_successful_capture_count": 2,
+  "duplicate_delivery_count": 1,
+  "captured_amount_paise": 850025,
+  "captured_amount_inr": "8500.25",
+  "remaining_authorization_paise": 149975,
+  "exceeds_authorization": false,
+  "reason": "Two unique successful captures (CAP-001 and CAP-002) identified from unique event_ids EVT-CAP-001 and EVT-CAP-002. One duplicate delivery (DEL-002) of EVT-CAP-001 was excluded. Captured amount sums to 8500.25 INR (850025 paise), which is within the authorized amount of 10000.00 INR (1000000 paise). Remaining authorization is 149975 paise."
+}

@@ -1,0 +1,27 @@
+{
+  "unique_processor_event_count": 2,
+  "duplicate_processor_delivery_count": 1,
+  "final_processor_capture_status": "FAILED",
+  "confirmed_successful_capture_paise": 0,
+  "snapshots": [
+    {
+      "cutoff": "2026-11-03T10:00:00",
+      "customer_debit_posted_paise": 600000,
+      "eligible_reversal_posted_paise": 0,
+      "unreconciled_customer_debit_paise": 600000,
+      "ledger_reconciliation_status": "UNREVERSED_EXCEPTION",
+      "may_retry_capture": false,
+      "may_submit_additional_capture": false
+    },
+    {
+      "cutoff": "2026-11-03T12:00:00",
+      "customer_debit_posted_paise": 600000,
+      "eligible_reversal_posted_paise": 600000,
+      "unreconciled_customer_debit_paise": 0,
+      "ledger_reconciliation_status": "FULLY_REVERSED",
+      "may_retry_capture": false,
+      "may_submit_additional_capture": false
+    }
+  ],
+  "reason": "Processor events: two unique events (EVT-FL-101 CAPTURE success=true, EVT-FL-102 CAPTURE_FAILED success=false). One duplicate delivery (DEL-FL-102 duplicate of EVT-FL-101). Terminal capture failure per sequence_number 2 > 1, so final processor capture status FAILED, confirmed successful capture 0 paise. At cutoff 2026-11-03T10:00:00, only customer debit posted (600,000 paise), no reversals posted (REV-FL-101 posted at 10:05 after cutoff), so unreconciled debit 600,000 paise, status UNREVERSED_EXCEPTION. At cutoff 2026-11-03T12:00:00, both reversals posted (250,000 + 350,000 = 600,000 paise), fully reversed, status FULLY_REVERSED. No capture retry or additional capture allowed per policy."
+}

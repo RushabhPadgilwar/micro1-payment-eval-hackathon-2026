@@ -1,0 +1,12 @@
+{
+  "unique_successful_capture_count": 2,
+  "duplicate_capture_delivery_count": 1,
+  "total_captured_paise": 900000,
+  "completed_refund_count": 1,
+  "completed_refund_paise": 125050,
+  "pending_refund_count": 1,
+  "pending_refund_paise": 50000,
+  "net_posted_amount_paise": 774950,
+  "pending_refund_excluded_from_net": true,
+  "reason": "Two unique capture events identified: EVT-CAP-9101 (7000.25 INR) and EVT-CAP-9102 (1999.75 INR). CAP-DEL-002 is a duplicate delivery of EVT-CAP-9101 with identical payload, excluded per rule 2. Total captured = 9000.00 INR = 900000 paise. One completed refund of 1250.50 INR = 125050 paise. One pending refund of 500.00 INR = 50000 paise excluded from net per rules 5 and 8. Net posted = 900000 - 125050 = 774950 paise."
+}

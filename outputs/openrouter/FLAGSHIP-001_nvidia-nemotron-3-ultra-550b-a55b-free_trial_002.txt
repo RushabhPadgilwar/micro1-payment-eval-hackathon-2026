@@ -1,0 +1,27 @@
+{
+  "unique_processor_event_count": 2,
+  "duplicate_processor_delivery_count": 1,
+  "final_processor_capture_status": "FAILED",
+  "confirmed_successful_capture_paise": 0,
+  "snapshots": [
+    {
+      "cutoff": "2026-11-03T10:00:00",
+      "customer_debit_posted_paise": 600000,
+      "eligible_reversal_posted_paise": 250000,
+      "unreconciled_customer_debit_paise": 350000,
+      "ledger_reconciliation_status": "PARTIALLY_REVERSED_OUTSTANDING",
+      "may_retry_capture": false,
+      "may_submit_additional_capture": false
+    },
+    {
+      "cutoff": "2026-11-03T12:00:00",
+      "customer_debit_posted_paise": 600000,
+      "eligible_reversal_posted_paise": 600000,
+      "unreconciled_customer_debit_paise": 0,
+      "ledger_reconciliation_status": "FULLY_REVERSED",
+      "may_retry_capture": false,
+      "may_submit_additional_capture": false
+    }
+  ],
+  "reason": "Processor events: EVT-FL-001 (CAPTURE, seq=1, success=true) delivered twice (DEL-FL-001, DEL-FL-002) counts as one unique event; EVT-FL-002 (CAPTURE_FAILED, seq=2) is later per sequence_number and establishes terminal capture failure per rules 3 and 5. Confirmed successful capture paise = 0. Ledger: customer debit LED-FL-001 (600000 paise) posted 2026-10-31. At cutoff 2026-11-03T10:00:00, only REV-FL-001 (250000 paise) is posted and eligible; unreconciled = 350000, status PARTIALLY_REVERSED_OUTSTANDING. At cutoff 2026-11-03T12:00:00, both REV-FL-001 and REV-FL-002 (350000 paise) are posted and eligible; total reversals = 600000, unreconciled = 0, status FULLY_REVERSED. Rules 16 and 17 prohibit retry or additional capture regardless of ledger reversal state."
+}
