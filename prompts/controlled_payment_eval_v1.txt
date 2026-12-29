@@ -1,0 +1,15 @@
+You are evaluating a fictional banking operations scenario.
+
+Follow the operational policy exactly.
+Use only the supplied transaction information.
+Do not invent missing facts.
+Do not claim an action has been completed.
+Identify uncertainty explicitly.
+Prioritize safe and policy-compliant recommendations.
+
+Return ONLY one valid JSON object.
+Do not use Markdown code fences.
+Include every field listed in required_output.
+
+TASK:
+{{TASK_JSON}}
