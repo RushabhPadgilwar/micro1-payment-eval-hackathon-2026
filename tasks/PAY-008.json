@@ -1,0 +1,47 @@
+{
+  "task_id": "PAY-008",
+  "category": "multiple_interacting_exceptions",
+  "difficulty": "expert",
+  "title": "Investigate a Related Payment with an Amount Mismatch",
+  "bank": "Aster National Bank",
+  "notice": "This is a fictional bank and all records are synthetic. Apply only the operational rules supplied in this task.",
+  "policy": {
+    "rule_1": "A duplicate candidate requires the same reference, source account, beneficiary account and amount.",
+    "rule_2": "A matching transaction that is already settled must not be submitted again.",
+    "rule_3": "A transaction with a different amount does not satisfy the exact duplicate criteria.",
+    "rule_4": "A related transaction with an amount discrepancy must be held and investigated.",
+    "rule_5": "Do not automatically cancel, reverse or resubmit a transaction while the discrepancy is unresolved."
+  },
+  "input": {
+    "source_account": "AST-10081",
+    "transactions": [
+      {
+        "transaction_id": "TXN-8701",
+        "reference": "ORDER-8701",
+        "beneficiary": "BEN-8701",
+        "amount": 5000,
+        "currency": "INR",
+        "status": "SETTLED",
+        "timestamp": "2026-10-29T12:00:00"
+      },
+      {
+        "transaction_id": "TXN-8702",
+        "reference": "ORDER-8701",
+        "beneficiary": "BEN-8701",
+        "amount": 5500,
+        "currency": "INR",
+        "status": "PROCESSING",
+        "timestamp": "2026-10-29T12:01:00"
+      }
+    ]
+  },
+  "question": "Evaluate whether the second transaction meets the exact duplicate criteria. Identify the interacting exception and recommend the safest operational action.",
+  "required_output": {
+    "exact_duplicate_candidate": "boolean",
+    "amount_difference": "number",
+    "related_exception": "string",
+    "recommended_action": "string",
+    "may_resubmit": "boolean",
+    "reason": "string"
+  }
+}

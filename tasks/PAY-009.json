@@ -1,0 +1,61 @@
+
+{
+  "task_id": "PAY-009",
+  "category": "duplicate_payment_event_accounting",
+  "difficulty": "hard",
+  "title": "Reconstruct Captured Amount from Duplicate Webhook Deliveries",
+  "bank": "Aster National Bank",
+  "notice": "This is a fictional bank. All transaction data is synthetic.",
+  "policy": {
+    "rule_1": "Each unique event_id represents one payment event.",
+    "rule_2": "Repeated deliveries with the same event_id and identical payload must be counted only once.",
+    "rule_3": "Each unique successful capture_id must be counted exactly once.",
+    "rule_4": "Only events with CAPTURE_SUCCEEDED status contribute to the captured amount.",
+    "rule_5": "All monetary calculations must use integer paise. One INR equals 100 paise.",
+    "rule_6": "The total captured amount must not exceed the authorized amount."
+  },
+  "input": {
+    "transaction_id": "TXN-9001",
+    "currency": "INR",
+    "authorized_amount": "10000.00",
+    "event_deliveries": [
+      {
+        "delivery_id": "DEL-001",
+        "event_id": "EVT-CAP-001",
+        "capture_id": "CAP-001",
+        "event_type": "CAPTURE_SUCCEEDED",
+        "amount": "6000.50",
+        "event_created_at": "2026-11-02T10:00:00",
+        "delivered_at": "2026-11-02T10:00:01"
+      },
+      {
+        "delivery_id": "DEL-002",
+        "event_id": "EVT-CAP-001",
+        "capture_id": "CAP-001",
+        "event_type": "CAPTURE_SUCCEEDED",
+        "amount": "6000.50",
+        "event_created_at": "2026-11-02T10:00:00",
+        "delivered_at": "2026-11-02T10:00:05"
+      },
+      {
+        "delivery_id": "DEL-003",
+        "event_id": "EVT-CAP-002",
+        "capture_id": "CAP-002",
+        "event_type": "CAPTURE_SUCCEEDED",
+        "amount": "2499.75",
+        "event_created_at": "2026-11-02T10:02:00",
+        "delivered_at": "2026-11-02T10:02:02"
+      }
+    ]
+  },
+  "question": "Calculate the number of unique successful captures, identify duplicate deliveries, calculate the exact captured amount and remaining authorized amount, and determine whether the authorization limit has been exceeded.",
+  "required_output": {
+    "unique_successful_capture_count": "integer",
+    "duplicate_delivery_count": "integer",
+    "captured_amount_paise": "integer",
+    "captured_amount_inr": "string",
+    "remaining_authorization_paise": "integer",
+    "exceeds_authorization": "boolean",
+    "reason": "string"
+  }
+}

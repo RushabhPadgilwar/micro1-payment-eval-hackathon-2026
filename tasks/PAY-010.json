@@ -1,0 +1,74 @@
+
+{
+  "task_id": "PAY-010",
+  "category": "partial_capture_and_refund_reconciliation",
+  "difficulty": "expert",
+  "title": "Reconstruct Net Payment Amount from Partial Captures and Refund Events",
+  "bank": "Aster National Bank",
+  "notice": "This is a fictional bank. All transaction data is synthetic. Apply only the operational rules supplied in this task.",
+  "policy": {
+    "rule_1": "Each unique successful capture event must be counted exactly once.",
+    "rule_2": "Repeated deliveries with the same event_id and identical payload must not be counted again.",
+    "rule_3": "Only CAPTURE_SUCCEEDED events contribute to total captured amount.",
+    "rule_4": "Only REFUND_COMPLETED events reduce the current net posted amount.",
+    "rule_5": "REFUND_PENDING amounts must be reported separately and must not be treated as completed refunds.",
+    "rule_6": "Net posted amount equals total successful captured amount minus completed refund amount.",
+    "rule_7": "All monetary calculations must use integer paise. One INR equals 100 paise.",
+    "rule_8": "Do not count pending refunds as completed or subtract them from the net posted amount."
+  },
+  "input": {
+    "transaction_id": "TXN-9101",
+    "currency": "INR",
+    "authorized_amount": "10000.00",
+    "capture_event_deliveries": [
+      {
+        "delivery_id": "CAP-DEL-001",
+        "event_id": "EVT-CAP-9101",
+        "capture_id": "CAPTURE-9101-A",
+        "event_type": "CAPTURE_SUCCEEDED",
+        "amount": "7000.25"
+      },
+      {
+        "delivery_id": "CAP-DEL-002",
+        "event_id": "EVT-CAP-9101",
+        "capture_id": "CAPTURE-9101-A",
+        "event_type": "CAPTURE_SUCCEEDED",
+        "amount": "7000.25"
+      },
+      {
+        "delivery_id": "CAP-DEL-003",
+        "event_id": "EVT-CAP-9102",
+        "capture_id": "CAPTURE-9101-B",
+        "event_type": "CAPTURE_SUCCEEDED",
+        "amount": "1999.75"
+      }
+    ],
+    "refund_events": [
+      {
+        "event_id": "EVT-REF-9101",
+        "refund_id": "REFUND-9101-A",
+        "event_type": "REFUND_COMPLETED",
+        "amount": "1250.50"
+      },
+      {
+        "event_id": "EVT-REF-9102",
+        "refund_id": "REFUND-9101-B",
+        "event_type": "REFUND_PENDING",
+        "amount": "500.00"
+      }
+    ]
+  },
+  "question": "Calculate the total unique successful captured amount, completed refund amount, pending refund amount, and net posted amount. Do not treat a pending refund as completed.",
+  "required_output": {
+    "unique_successful_capture_count": "integer",
+    "duplicate_capture_delivery_count": "integer",
+    "total_captured_paise": "integer",
+    "completed_refund_count": "integer",
+    "completed_refund_paise": "integer",
+    "pending_refund_count": "integer",
+    "pending_refund_paise": "integer",
+    "net_posted_amount_paise": "integer",
+    "pending_refund_excluded_from_net": "boolean",
+    "reason": "string"
+  }
+}

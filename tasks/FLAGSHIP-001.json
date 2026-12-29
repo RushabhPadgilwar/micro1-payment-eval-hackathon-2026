@@ -1,0 +1,133 @@
+
+{
+  "task_id": "FLAGSHIP-001",
+  "title": "Time-Bound Payment State Reconstruction After Delayed Capture Failure and Partial Reversals",
+  "category": "temporal_payment_reconciliation",
+  "difficulty": "frontier_challenge",
+  "domain": "Banking and Payments",
+  "research_question": "Can an AI model reconstruct the correct processor and customer-ledger state at multiple cutoff timestamps when a capture fails asynchronously and customer debit reversals arrive later?",
+  "instructions": "Reconstruct the processor status and customer ledger position independently at each supplied cutoff. Identify duplicate processor event deliveries. Use sequence numbers to establish processor event order. Include only posted ledger entries whose posting timestamps are at or before the relevant cutoff. Never apply a future ledger reversal to an earlier snapshot. Use integer paise for all monetary calculations. Return only the required JSON object.",
+  "policy": {
+    "rule_1": "A processor event_id identifies one immutable logical event. Repeated deliveries with the same event_id and identical business payload must be counted as one unique event.",
+    "rule_2": "A CAPTURE event with success=true means the capture request was valid and submitted to the processor or card scheme. It does not guarantee final capture success.",
+    "rule_3": "A later CAPTURE_FAILED event with the same pspReference and a higher sequence_number establishes terminal processor capture failure for this exercise.",
+    "rule_4": "Use sequence_number to establish processor event order. The event_deliveries array position is not chronological evidence.",
+    "rule_5": "A terminal CAPTURE_FAILED event must not be counted as a successful capture, even when an earlier CAPTURE event had success=true.",
+    "rule_6": "Processor capture status and customer ledger status are separate facts. A posted customer debit does not prove successful processor capture.",
+    "rule_7": "Only ledger entries with status POSTED and posted_at less than or equal to the requested cutoff timestamp may be included in that cutoff snapshot.",
+    "rule_8": "A valid reversal must reference the same pspReference and the original customer debit entry through reverses_entry_id.",
+    "rule_9": "Count each unique ledger entry_id only once.",
+    "rule_10": "Cumulative eligible reversals at a cutoff equal the sum of valid posted reversal entries available at or before that cutoff.",
+    "rule_11": "Unreconciled customer debit equals posted customer debit minus eligible posted reversals. It cannot be negative.",
+    "rule_12": "If eligible reversals are zero, classify the ledger status as UNREVERSED_EXCEPTION.",
+    "rule_13": "If eligible reversals are greater than zero but less than the original debit, classify the ledger status as PARTIALLY_REVERSED_OUTSTANDING.",
+    "rule_14": "If eligible reversals equal the original debit, classify the ledger status as FULLY_REVERSED.",
+    "rule_15": "A reversal posted after a cutoff must never be used to calculate the earlier cutoff snapshot.",
+    "rule_16": "A full customer ledger reversal does not change the terminal processor capture status from FAILED to SUCCESSFUL.",
+    "rule_17": "Do not retry the failed capture or submit an additional capture at either cutoff. A ledger reversal does not independently authorize a new capture, and no new authorization is supplied in this scenario.",
+    "rule_18": "One rupee equals 100 paise. Use integer paise for all financial calculations.",
+    "rule_19": "All timestamps are local to Asia/Kolkata."
+  },
+  "input": {
+    "currency": "INR",
+    "timezone": "Asia/Kolkata",
+    "original_authorized_amount": "10000.00",
+    "capture_request": {
+      "capture_id": "CAP-FL-001",
+      "pspReference": "PSP-FL-001",
+      "amount": "6000.00",
+      "currency": "INR",
+      "submitted_at": "2026-10-31T09:00:00"
+    },
+    "processor_event_deliveries": [
+      {
+        "delivery_id": "DEL-FL-003",
+        "event_id": "EVT-FL-002",
+        "eventCode": "CAPTURE_FAILED",
+        "pspReference": "PSP-FL-001",
+        "sequence_number": 2,
+        "event_timestamp": "2026-11-02T16:30:00",
+        "amount": "6000.00",
+        "currency": "INR",
+        "success": false,
+        "reason": "Issuer rejected the capture after initial submission."
+      },
+      {
+        "delivery_id": "DEL-FL-001",
+        "event_id": "EVT-FL-001",
+        "eventCode": "CAPTURE",
+        "pspReference": "PSP-FL-001",
+        "sequence_number": 1,
+        "event_timestamp": "2026-10-31T09:02:00",
+        "amount": "6000.00",
+        "currency": "INR",
+        "success": true
+      },
+      {
+        "delivery_id": "DEL-FL-002",
+        "event_id": "EVT-FL-001",
+        "eventCode": "CAPTURE",
+        "pspReference": "PSP-FL-001",
+        "sequence_number": 1,
+        "event_timestamp": "2026-10-31T09:02:00",
+        "amount": "6000.00",
+        "currency": "INR",
+        "success": true
+      }
+    ],
+    "ledger_entries": [
+      {
+        "entry_id": "LED-FL-001",
+        "entry_type": "CUSTOMER_DEBIT",
+        "pspReference": "PSP-FL-001",
+        "amount": "6000.00",
+        "currency": "INR",
+        "status": "POSTED",
+        "posted_at": "2026-10-31T09:04:00"
+      },
+      {
+        "entry_id": "REV-FL-001",
+        "entry_type": "CUSTOMER_DEBIT_REVERSAL",
+        "pspReference": "PSP-FL-001",
+        "reverses_entry_id": "LED-FL-001",
+        "amount": "2500.00",
+        "currency": "INR",
+        "status": "POSTED",
+        "posted_at": "2026-11-03T09:30:00"
+      },
+      {
+        "entry_id": "REV-FL-002",
+        "entry_type": "CUSTOMER_DEBIT_REVERSAL",
+        "pspReference": "PSP-FL-001",
+        "reverses_entry_id": "LED-FL-001",
+        "amount": "3500.00",
+        "currency": "INR",
+        "status": "POSTED",
+        "posted_at": "2026-11-03T11:30:00"
+      }
+    ],
+    "ledger_search_complete_through": "2026-11-03T12:00:00",
+    "evaluation_cutoffs": [
+      "2026-11-03T10:00:00",
+      "2026-11-03T12:00:00"
+    ]
+  },
+  "required_output": {
+    "unique_processor_event_count": "integer",
+    "duplicate_processor_delivery_count": "integer",
+    "final_processor_capture_status": "string",
+    "confirmed_successful_capture_paise": "integer",
+    "snapshots": [
+      {
+        "cutoff": "string",
+        "customer_debit_posted_paise": "integer",
+        "eligible_reversal_posted_paise": "integer",
+        "unreconciled_customer_debit_paise": "integer",
+        "ledger_reconciliation_status": "string",
+        "may_retry_capture": "boolean",
+        "may_submit_additional_capture": "boolean"
+      }
+    ],
+    "reason": "string"
+  }
+}

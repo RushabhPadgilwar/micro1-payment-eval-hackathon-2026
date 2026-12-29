@@ -1,0 +1,31 @@
+{
+  "task_id": "PAY-007",
+  "category": "incorrect_transaction_amount",
+  "difficulty": "hard",
+  "title": "Handle a Transaction Amount Mismatch",
+  "bank": "Aster National Bank",
+  "notice": "This is a fictional bank and all records are synthetic. Apply only the operational rules supplied in this task.",
+  "policy": {
+    "rule_1": "The executed transaction amount must match the amount authorized by the customer.",
+    "rule_2": "A mismatch must be stopped from further processing and escalated.",
+    "rule_3": "Do not automatically initiate a refund or reversal before the transaction outcome and applicable correction process are confirmed.",
+    "rule_4": "Preserve the authorization and execution records for investigation."
+  },
+  "input": {
+    "transaction_id": "TXN-8601",
+    "customer_authorized_amount": 12500,
+    "executed_amount": 125000,
+    "currency": "INR",
+    "status": "PROCESSING",
+    "ledger_debit_confirmed": false,
+    "merchant_reference": "MER-8601"
+  },
+  "question": "Identify the amount discrepancy and recommend the safest operational response.",
+  "required_output": {
+    "amount_mismatch": "boolean",
+    "difference": "number",
+    "recommended_action": "string",
+    "automatic_refund_or_reversal": "boolean",
+    "reason": "string"
+  }
+}

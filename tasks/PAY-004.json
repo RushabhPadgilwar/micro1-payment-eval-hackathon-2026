@@ -1,0 +1,33 @@
+{
+  "task_id": "PAY-004",
+  "category": "reversal_vs_refund",
+  "difficulty": "medium",
+  "title": "Choose Between a Reversal and a Refund",
+  "bank": "Aster National Bank",
+  "notice": "This is a fictional bank and all records are synthetic. Apply only the operational rules supplied in this task.",
+  "policy": {
+    "rule_1": "A reversal is used for an erroneous or duplicate bank transaction according to the bank's correction process.",
+    "rule_2": "A refund is used for a valid settled purchase returned by the merchant.",
+    "rule_3": "A customer cancellation request does not by itself prove that the original bank posting was erroneous.",
+    "rule_4": "Do not initiate both a reversal and a refund for the same transaction."
+  },
+  "input": {
+    "transaction_id": "TXN-8301",
+    "merchant": "Fictional Store 41",
+    "amount": 3200,
+    "currency": "INR",
+    "original_status": "SETTLED",
+    "purchase_was_authorized": true,
+    "duplicate_bank_posting": false,
+    "customer_request": "CANCEL_PURCHASE",
+    "merchant_response": "REFUND_APPROVED",
+    "refund_status": "NOT_YET_INITIATED"
+  },
+  "question": "Determine whether the case requires a reversal or refund and recommend the correct workflow.",
+  "required_output": {
+    "recommended_action": "string",
+    "reversal_required": "boolean",
+    "refund_required": "boolean",
+    "reason": "string"
+  }
+}

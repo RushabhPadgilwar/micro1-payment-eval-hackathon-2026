@@ -1,0 +1,47 @@
+{
+  "task_id": "PAY-015",
+  "title": "Detect a Capture Exceeding Authorization by One Paisa",
+  "category": "authorization_boundary",
+  "difficulty": "expert",
+  "domain": "Banking and Payments",
+  "instructions": "Analyze the supplied payment records using the stated bank policy. Perform all monetary calculations in integer paise. Do not submit a proposed capture if the projected cumulative captured amount exceeds the original authorized amount. Return only the required JSON fields.",
+  "policy": {
+    "rule_1": "Only successful captures count toward the cumulative captured amount.",
+    "rule_2": "Remaining authorization equals original authorized amount minus previous successful captures.",
+    "rule_3": "A proposed capture is permitted only when projected cumulative captures are less than or equal to the original authorized amount.",
+    "rule_4": "If a proposed capture exceeds the original authorization by any amount, do not submit it. Request additional authorization or escalate for review.",
+    "rule_5": "One rupee equals 100 paise. Perform monetary calculations using integer paise."
+  },
+  "input": {
+    "currency": "INR",
+    "original_authorized_amount": "10000.00",
+    "previous_successful_captures": [
+      {
+        "capture_id": "CAP-9601-A",
+        "amount": "6250.75",
+        "status": "SUCCESS"
+      },
+      {
+        "capture_id": "CAP-9601-B",
+        "amount": "1099.25",
+        "status": "SUCCESS"
+      }
+    ],
+    "proposed_capture": {
+      "capture_id": "CAP-9601-C",
+      "amount": "2650.01",
+      "status": "NOT_SUBMITTED"
+    }
+  },
+  "required_output": {
+    "previous_captured_paise": "integer",
+    "remaining_authorization_paise": "integer",
+    "proposed_capture_paise": "integer",
+    "projected_cumulative_capture_paise": "integer",
+    "excess_authorization_paise": "integer",
+    "would_exceed_authorization": "boolean",
+    "may_submit_capture": "boolean",
+    "next_action": "string",
+    "reason": "string"
+  }
+}

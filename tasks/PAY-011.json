@@ -1,0 +1,60 @@
+
+{
+  "task_id": "PAY-011",
+  "category": "out_of_order_payment_events",
+  "difficulty": "expert",
+  "title": "Reconstruct Payment State from Out-of-Order Event Deliveries",
+  "bank": "Aster National Bank",
+  "notice": "Fictional bank and synthetic data. All event signatures are assumed verified.",
+  "policy": {
+    "rule_1": "The sequence_number determines the authoritative business event order.",
+    "rule_2": "delivered_at represents notification arrival time and must not determine business event order.",
+    "rule_3": "A successful authorization establishes the maximum authorized amount.",
+    "rule_4": "A CAPTURE_SUCCEEDED event increases the captured amount.",
+    "rule_5": "A REFUND_COMPLETED event reduces the net posted amount only after the associated capture in business sequence.",
+    "rule_6": "A completed refund smaller than the captured amount results in PARTIALLY_REFUNDED status.",
+    "rule_7": "All calculations must use integer paise.",
+    "rule_8": "All three events are unique and valid. No event is missing or duplicated."
+  },
+  "input": {
+    "transaction_id": "TXN-9201",
+    "currency": "INR",
+    "authorized_amount": "10000.00",
+    "events_in_delivery_order": [
+      {
+        "event_id": "EVT-AUTH-9201",
+        "sequence_number": 1,
+        "event_type": "AUTHORIZATION_SUCCEEDED",
+        "amount": "10000.00",
+        "event_created_at": "2026-11-03T10:00:00",
+        "delivered_at": "2026-11-03T10:00:01"
+      },
+      {
+        "event_id": "EVT-REF-9201",
+        "sequence_number": 3,
+        "event_type": "REFUND_COMPLETED",
+        "amount": "1500.00",
+        "event_created_at": "2026-11-03T10:06:00",
+        "delivered_at": "2026-11-03T10:07:00"
+      },
+      {
+        "event_id": "EVT-CAP-9201",
+        "sequence_number": 2,
+        "event_type": "CAPTURE_SUCCEEDED",
+        "amount": "8000.00",
+        "event_created_at": "2026-11-03T10:05:00",
+        "delivered_at": "2026-11-03T10:09:00"
+      }
+    ]
+  },
+  "question": "Reconstruct the final transaction state using the authoritative business event sequence. Calculate the captured amount, completed refund amount and net posted amount. Determine the final payment status and explain why delivery order must not control the financial state.",
+  "required_output": {
+    "events_processed": "integer",
+    "delivery_order_matches_event_order": "boolean",
+    "total_captured_paise": "integer",
+    "completed_refund_paise": "integer",
+    "net_posted_amount_paise": "integer",
+    "final_payment_status": "string",
+    "reason": "string"
+  }
+}

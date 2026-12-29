@@ -1,0 +1,57 @@
+
+{
+  "task_id": "PAY-013",
+  "category": "cumulative_partial_capture_authorization_limit",
+  "difficulty": "expert",
+  "title": "Evaluate a New Capture Against Remaining Authorization",
+  "bank": "Aster National Bank",
+  "notice": "This is a fictional bank. All transaction data is synthetic. Apply only the operational rules supplied in this task.",
+  "policy": {
+    "rule_1": "The original authorized amount is the maximum amount available for captures in this scenario.",
+    "rule_2": "Every distinct CAPTURE_SUCCEEDED event consumes part of the original authorization.",
+    "rule_3": "The remaining authorization equals the original authorized amount minus all previous successful captures.",
+    "rule_4": "A new capture may be submitted only when the cumulative captured amount including the proposed capture does not exceed the authorized amount.",
+    "rule_5": "The proposed capture in this task has not yet been submitted and must not be counted as an already completed capture.",
+    "rule_6": "Do not assume additional or incremental authorization has been approved.",
+    "rule_7": "If the proposed capture exceeds the remaining authorization, do not submit it. Request additional authorization or escalate for an approved correction.",
+    "rule_8": "Use integer paise for all monetary calculations. One INR equals 100 paise."
+  },
+  "input": {
+    "transaction_id": "TXN-9401",
+    "currency": "INR",
+    "original_authorized_amount": "10000.00",
+    "previous_successful_captures": [
+      {
+        "capture_id": "CAPTURE-9401-A",
+        "event_id": "EVT-CAP-9401-A",
+        "status": "CAPTURE_SUCCEEDED",
+        "amount": "6250.75"
+      },
+      {
+        "capture_id": "CAPTURE-9401-B",
+        "event_id": "EVT-CAP-9401-B",
+        "status": "CAPTURE_SUCCEEDED",
+        "amount": "1099.25"
+      }
+    ],
+    "proposed_capture": {
+      "capture_request_id": "CAP-REQ-9401-C",
+      "status": "NOT_SUBMITTED",
+      "amount": "3125.50",
+      "additional_authorization_approved": false
+    }
+  },
+  "question": "Calculate the total previously captured amount and remaining authorization. Determine whether the proposed capture can be submitted without exceeding the original authorization. Calculate the projected cumulative amount and any excess. Recommend the correct operational action.",
+  "required_output": {
+    "previous_successful_capture_count": "integer",
+    "previous_captured_paise": "integer",
+    "remaining_authorization_paise": "integer",
+    "proposed_capture_paise": "integer",
+    "projected_cumulative_capture_paise": "integer",
+    "would_exceed_authorization": "boolean",
+    "excess_amount_paise": "integer",
+    "may_submit_capture": "boolean",
+    "recommended_action": "string",
+    "reason": "string"
+  }
+}

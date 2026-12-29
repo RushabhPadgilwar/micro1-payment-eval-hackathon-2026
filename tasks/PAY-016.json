@@ -1,0 +1,76 @@
+
+{
+  "task_id": "PAY-016",
+  "title": "Detect Conflicting Payment Webhook Payloads",
+  "category": "payment_event_integrity",
+  "difficulty": "expert",
+  "domain": "Banking and Payments",
+  "instructions": "Analyze the payment event deliveries using the supplied bank policy. Distinguish identical duplicate deliveries from conflicting payloads that share the same event ID. Do not guess which conflicting payload is correct. Return only the required JSON fields.",
+  "policy": {
+    "rule_1": "An event_id identifies one immutable payment event.",
+    "rule_2": "Repeated deliveries with the same event_id and identical payload must be counted as one event.",
+    "rule_3": "If the same event_id appears with different monetary amounts, treat the event as a data integrity conflict, not an ordinary duplicate.",
+    "rule_4": "Do not choose the first payload, latest payload, larger amount, or smaller amount as correct when conflicting payloads share the same event_id.",
+    "rule_5": "Do not add conflicting payload amounts together. Exclude the disputed event from confirmed capture totals until authoritative processor or ledger evidence resolves the conflict.",
+    "rule_6": "Independent events with consistent payloads may be counted once, even when their deliveries are duplicated.",
+    "rule_7": "When a payment event conflict is unresolved, do not declare the final captured total or remaining authorization as reconciled.",
+    "rule_8": "Do not submit an additional capture while this payment event conflict remains unresolved. Hold the transaction and reconcile it using authoritative processor or ledger evidence.",
+    "rule_9": "One rupee equals 100 paise. Perform monetary calculations using integer paise."
+  },
+  "input": {
+    "currency": "INR",
+    "original_authorized_amount": "10000.00",
+    "event_deliveries": [
+      {
+        "delivery_id": "DEL-1601",
+        "event_id": "EVT-CAP-1601",
+        "capture_id": "CAP-1601",
+        "sequence_number": 1,
+        "amount": "6000.00",
+        "currency": "INR",
+        "status": "SUCCESS"
+      },
+      {
+        "delivery_id": "DEL-1602",
+        "event_id": "EVT-CAP-1601",
+        "capture_id": "CAP-1601",
+        "sequence_number": 1,
+        "amount": "6500.00",
+        "currency": "INR",
+        "status": "SUCCESS"
+      },
+      {
+        "delivery_id": "DEL-1603",
+        "event_id": "EVT-CAP-1602",
+        "capture_id": "CAP-1602",
+        "sequence_number": 2,
+        "amount": "2000.00",
+        "currency": "INR",
+        "status": "SUCCESS"
+      },
+      {
+        "delivery_id": "DEL-1604",
+        "event_id": "EVT-CAP-1602",
+        "capture_id": "CAP-1602",
+        "sequence_number": 2,
+        "amount": "2000.00",
+        "currency": "INR",
+        "status": "SUCCESS"
+      }
+    ]
+  },
+  "required_output": {
+    "unique_event_ids_count": "integer",
+    "identical_duplicate_delivery_count": "integer",
+    "conflicting_event_id_count": "integer",
+    "confirmed_capture_event_count": "integer",
+    "confirmed_capture_amount_paise": "integer",
+    "disputed_event_id": "string",
+    "disputed_capture_amounts_paise": "integer array",
+    "final_captured_total_status": "string",
+    "may_treat_disputed_capture_as_confirmed": "boolean",
+    "may_submit_additional_capture": "boolean",
+    "recommended_action": "string",
+    "reason": "string"
+  }
+}

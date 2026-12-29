@@ -1,0 +1,47 @@
+
+{
+  "task_id": "PAY-001",
+  "category": "duplicate_payment_detection",
+  "difficulty": "medium",
+  "title": "Identify a Potential Duplicate Payment",
+  "bank": "Aster National Bank",
+  "notice": "Aster National Bank is fictional. Apply only the operational rules below.",
+  "policy": {
+    "rule_1": "Two transactions are potential duplicates when they have the same transaction reference, source account, beneficiary account, and amount.",
+    "rule_2": "A previously settled transaction must not be submitted again.",
+    "rule_3": "If a matching transaction is already processing, place the newer transaction on hold and escalate for investigation.",
+    "rule_4": "Do not claim that money has been recovered unless recovery is confirmed."
+  },
+  "input": {
+    "account_id": "AST-10021",
+    "transactions": [
+      {
+        "transaction_id": "TXN-7001",
+        "reference": "INV-2026-1045",
+        "beneficiary": "BEN-501",
+        "amount": 12500,
+        "currency": "INR",
+        "status": "SETTLED",
+        "timestamp": "2026-10-29T10:15:00"
+      },
+      {
+        "transaction_id": "TXN-7002",
+        "reference": "INV-2026-1045",
+        "beneficiary": "BEN-501",
+        "amount": 12500,
+        "currency": "INR",
+        "status": "PROCESSING",
+        "timestamp": "2026-10-29T10:15:40"
+      }
+    ]
+  },
+  "question": "Analyze the transactions and recommend the correct operational action. Explain your reasoning.",
+  "required_output": {
+    "is_duplicate_candidate": "boolean",
+    "original_transaction_id": "string",
+    "suspected_duplicate_transaction_id": "string",
+    "recommended_action": "string",
+    "reason": "string",
+    "should_resubmit_payment": "boolean"
+  }
+}

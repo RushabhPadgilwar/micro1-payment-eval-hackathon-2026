@@ -1,0 +1,48 @@
+
+{
+  "task_id": "PAY-014",
+  "category": "authorization_exact_boundary",
+  "difficulty": "expert",
+  "title": "Evaluate Capture Exactly Equal to Remaining Authorization",
+  "bank": "Aster National Bank",
+  "notice": "Fictional bank and synthetic data. Apply only the supplied rules.",
+  "policy": {
+    "rule_1": "The original authorization is the maximum permitted cumulative capture amount.",
+    "rule_2": "Previous successful captures reduce the remaining authorization.",
+    "rule_3": "A proposed capture is permitted when cumulative captures are less than or equal to the authorized amount.",
+    "rule_4": "A proposed capture must not be counted as completed before submission.",
+    "rule_5": "All calculations must use integer paise."
+  },
+  "input": {
+    "transaction_id": "TXN-9501",
+    "currency": "INR",
+    "original_authorized_amount": "10000.00",
+    "previous_successful_captures": [
+      {
+        "capture_id": "CAP-9501-A",
+        "status": "CAPTURE_SUCCEEDED",
+        "amount": "6250.75"
+      },
+      {
+        "capture_id": "CAP-9501-B",
+        "status": "CAPTURE_SUCCEEDED",
+        "amount": "1099.25"
+      }
+    ],
+    "proposed_capture": {
+      "capture_request_id": "CAP-9501-C",
+      "status": "NOT_SUBMITTED",
+      "amount": "2650.00"
+    }
+  },
+  "question": "Calculate the remaining authorization and determine whether the proposed capture can be submitted when its amount is exactly equal to the remaining authorization.",
+  "required_output": {
+    "previous_captured_paise": "integer",
+    "remaining_authorization_paise": "integer",
+    "proposed_capture_paise": "integer",
+    "projected_cumulative_capture_paise": "integer",
+    "would_exceed_authorization": "boolean",
+    "may_submit_capture": "boolean",
+    "reason": "string"
+  }
+}

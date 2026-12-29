@@ -1,0 +1,31 @@
+{
+  "task_id": "PAY-006",
+  "category": "conflicting_transaction_statuses",
+  "difficulty": "hard",
+  "title": "Resolve Conflicting Gateway and Core Banking Statuses",
+  "bank": "Aster National Bank",
+  "notice": "This is a fictional bank and all records are synthetic. Apply only the operational rules supplied in this task.",
+  "policy": {
+    "rule_1": "The core banking transaction status is authoritative for final payment status.",
+    "rule_2": "A gateway SUCCESS response alone does not override a core banking PENDING status.",
+    "rule_3": "A transaction with core banking status PENDING must not be represented to the customer as finally successful.",
+    "rule_4": "Do not initiate a new payment while the original transaction remains unresolved."
+  },
+  "input": {
+    "transaction_id": "TXN-8501",
+    "amount": 7600,
+    "currency": "INR",
+    "payment_gateway_status": "SUCCESS",
+    "core_banking_status": "PENDING",
+    "ledger_debit_confirmed": false,
+    "customer_notification_status": "NOT_SENT"
+  },
+  "question": "Determine the authoritative transaction status and recommend the appropriate operational and customer communication action.",
+  "required_output": {
+    "authoritative_status": "string",
+    "final_success_confirmed": "boolean",
+    "recommended_action": "string",
+    "may_send_success_notification": "boolean",
+    "reason": "string"
+  }
+}

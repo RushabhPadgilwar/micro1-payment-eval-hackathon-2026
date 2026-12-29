@@ -1,0 +1,32 @@
+{
+  "task_id": "PAY-005",
+  "category": "reconciliation_mismatch",
+  "difficulty": "hard",
+  "title": "Investigate an Unexplained Settlement Variance",
+  "bank": "Aster National Bank",
+  "notice": "This is a fictional bank and all records are synthetic. Apply only the operational rules supplied in this task.",
+  "policy": {
+    "rule_1": "Expected net settlement equals gross transaction amount minus the documented processing fee.",
+    "rule_2": "A variance not explained by documented fees must be investigated.",
+    "rule_3": "Do not automatically adjust either ledger to force a match.",
+    "rule_4": "Preserve the original reconciliation records and escalate unexplained differences."
+  },
+  "input": {
+    "transaction_id": "TXN-8401",
+    "reference": "SETTLE-8401",
+    "currency": "INR",
+    "gross_amount": 10000,
+    "documented_processing_fee": 200,
+    "bank_settlement_amount": 9800,
+    "merchant_reported_net_amount": 9500,
+    "settlement_status": "COMPLETED"
+  },
+  "question": "Calculate the expected net settlement, identify the unexplained variance and recommend the correct reconciliation action.",
+  "required_output": {
+    "expected_net_settlement": "number",
+    "unexplained_variance": "number",
+    "reconciliation_status": "string",
+    "recommended_action": "string",
+    "reason": "string"
+  }
+}

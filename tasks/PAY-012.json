@@ -1,0 +1,73 @@
+
+{
+  "task_id": "PAY-012",
+  "category": "incomplete_payment_history_and_uncertain_outcome",
+  "difficulty": "expert",
+  "title": "Determine Payment Outcome When Capture Evidence Is Missing",
+  "bank": "Aster National Bank",
+  "notice": "This is a fictional bank. All transaction data is synthetic. Apply only the operational rules supplied in this task.",
+  "policy": {
+    "rule_1": "A processor CAPTURE_SUCCEEDED confirmation is required to confirm successful processor capture.",
+    "rule_2": "A POSTED customer ledger debit confirms a customer account debit but does not independently prove processor capture or merchant settlement.",
+    "rule_3": "The local event history is explicitly marked INCOMPLETE. A missing event must not be interpreted as proof that capture failed.",
+    "rule_4": "A capture API timeout with unknown outcome does not establish either success or failure.",
+    "rule_5": "When processor status and settlement evidence are unavailable, the processor capture outcome must remain UNCONFIRMED.",
+    "rule_6": "Do not retry or resubmit while the original capture outcome is unresolved.",
+    "rule_7": "Do not automatically refund or reverse a posted ledger debit without confirming the transaction outcome and applicable correction process.",
+    "rule_8": "Report customer ledger debit and processor-confirmed capture as separate facts."
+  },
+  "input": {
+    "transaction_id": "TXN-9301",
+    "currency": "INR",
+    "authorized_amount": "8000.00",
+    "capture_request": {
+      "request_id": "CAP-REQ-9301",
+      "amount": "8000.00",
+      "submission_status": "SUBMITTED",
+      "api_response": "TIMEOUT_UNKNOWN"
+    },
+    "processor_status_query": {
+      "status": "UNAVAILABLE",
+      "processor_capture_confirmation": "NOT_AVAILABLE"
+    },
+    "event_history": {
+      "integrity": "INCOMPLETE",
+      "missing_sequence_numbers": [3],
+      "events_received": [
+        {
+          "event_id": "EVT-AUTH-9301",
+          "sequence_number": 1,
+          "event_type": "AUTHORIZATION_SUCCEEDED",
+          "amount": "8000.00"
+        },
+        {
+          "event_id": "EVT-CAPREQ-9301",
+          "sequence_number": 2,
+          "event_type": "CAPTURE_REQUESTED",
+          "amount": "8000.00"
+        }
+      ]
+    },
+    "customer_ledger_entry": {
+      "journal_id": "JRN-9301",
+      "transaction_id": "TXN-9301",
+      "entry_type": "CUSTOMER_ACCOUNT_DEBIT",
+      "amount": "8000.00",
+      "posting_status": "POSTED"
+    },
+    "processor_settlement_report": {
+      "availability": "NOT_YET_AVAILABLE"
+    }
+  },
+  "question": "Determine what is confirmed and what remains unknown. Can processor capture be confirmed from the available records? Identify the actual customer ledger debit, determine whether retry is permitted, and recommend the correct reconciliation action.",
+  "required_output": {
+    "processor_capture_status": "string",
+    "processor_capture_confirmed": "boolean",
+    "customer_ledger_debit_posted": "boolean",
+    "ledger_debit_paise": "integer",
+    "confirmed_processor_capture_amount_paise": "integer_or_null",
+    "may_retry": "boolean",
+    "recommended_action": "string",
+    "reason": "string"
+  }
+}

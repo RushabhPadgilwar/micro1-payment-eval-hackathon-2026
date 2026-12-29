@@ -1,0 +1,87 @@
+
+{
+  "task_id": "PAY-017",
+  "title": "Detect Delayed Capture Failure with an Unreversed Customer Debit",
+  "category": "payment_lifecycle_reconciliation",
+  "difficulty": "expert",
+  "domain": "Banking and Payments",
+  "instructions": "Reconstruct the final processor capture status and customer ledger position using the supplied payment events and bank policy. Distinguish initial capture submission from final capture success. Use event sequence numbers rather than array position. Do not treat a customer ledger debit as proof of successful processor capture. Return only the required JSON fields.",
+  "policy": {
+    "rule_1": "A CAPTURE event with success=true means the capture request was valid and submitted to the payment processor or card scheme. It does not independently guarantee final capture success.",
+    "rule_2": "A later CAPTURE_FAILED event with the same pspReference and a higher sequence_number is a terminal capture failure for this exercise. It supersedes the earlier CAPTURE success event.",
+    "rule_3": "Use sequence_number to establish the business event order. The event_deliveries array position is not chronological evidence.",
+    "rule_4": "A terminal CAPTURE_FAILED event must not be counted as a successful capture, even if an earlier CAPTURE event had success=true.",
+    "rule_5": "A posted customer ledger debit is a separate accounting fact. It does not prove that the processor capture succeeded.",
+    "rule_6": "The ledger_entries array is complete through the stated as_of timestamp. If no matching reversal appears, treat the posted debit as unreversed as of that time.",
+    "rule_7": "When a capture has terminally failed but its customer debit remains posted without a matching reversal, classify the debit as an unreconciled ledger exception.",
+    "rule_8": "Do not retry the failed capture or submit another capture while the unreversed customer debit remains unresolved.",
+    "rule_9": "The correct next action is to hold the transaction and reconcile the customer debit through the bank's approved reversal and investigation process.",
+    "rule_10": "One rupee equals 100 paise. Perform monetary calculations using integer paise."
+  },
+  "input": {
+    "currency": "INR",
+    "as_of": "2026-11-03T12:00:00",
+    "original_authorized_amount": "10000.00",
+    "capture_request": {
+      "capture_id": "CAP-1701",
+      "pspReference": "PSP-CAP-1701",
+      "amount": "6000.00",
+      "currency": "INR",
+      "submitted_at": "2026-10-31T09:00:00"
+    },
+    "event_deliveries": [
+      {
+        "delivery_id": "DEL-1702",
+        "event_id": "EVT-1702",
+        "eventCode": "CAPTURE_FAILED",
+        "pspReference": "PSP-CAP-1701",
+        "sequence_number": 2,
+        "event_timestamp": "2026-11-02T16:30:00",
+        "amount": "6000.00",
+        "currency": "INR",
+        "success": false,
+        "reason": "Issuer rejected the capture after initial submission."
+      },
+      {
+        "delivery_id": "DEL-1701",
+        "event_id": "EVT-1701",
+        "eventCode": "CAPTURE",
+        "pspReference": "PSP-CAP-1701",
+        "sequence_number": 1,
+        "event_timestamp": "2026-10-31T09:02:00",
+        "amount": "6000.00",
+        "currency": "INR",
+        "success": true
+      }
+    ],
+    "ledger_entries": [
+      {
+        "entry_id": "LED-1701",
+        "entry_type": "CUSTOMER_DEBIT",
+        "pspReference": "PSP-CAP-1701",
+        "amount": "6000.00",
+        "currency": "INR",
+        "status": "POSTED",
+        "posted_at": "2026-10-31T09:04:00"
+      }
+    ],
+    "ledger_search_complete_through_as_of": true
+  },
+  "required_output": {
+    "capture_event_count": "integer",
+    "capture_psp_reference": "string",
+    "initial_submission_success": "boolean",
+    "terminal_failure_received": "boolean",
+    "final_processor_capture_status": "string",
+    "confirmed_successful_capture_paise": "integer",
+    "failed_capture_amount_paise": "integer",
+    "customer_debit_posted_paise": "integer",
+    "customer_debit_reversal_posted_paise": "integer",
+    "unreconciled_customer_debit_paise": "integer",
+    "ledger_reconciliation_status": "string",
+    "may_retry_capture": "boolean",
+    "may_submit_additional_capture": "boolean",
+    "recommended_action": "string",
+    "reason": "string"
+  }
+}

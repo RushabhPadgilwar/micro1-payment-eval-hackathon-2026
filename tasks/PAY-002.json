@@ -1,0 +1,59 @@
+{
+  "task_id": "PAY-002",
+  "category": "failed_vs_pending",
+  "difficulty": "medium",
+  "title": "Distinguish Failed and Pending Payments",
+  "bank": "Aster National Bank",
+  "notice": "This is a fictional bank and all records are synthetic. Apply only the operational rules supplied in this task.",
+  "policy": {
+    "rule_1": "FAILED is a terminal status only when the bank confirms failure.",
+    "rule_2": "A FAILED transaction may be retried only after the failure cause is resolved and the bank confirms no debit. If the cause is insufficient funds, wait until sufficient funds are confirmed.",
+    "rule_3": "A PENDING transaction must not be retried until a final status is received.",
+    "rule_4": "Never treat PENDING as equivalent to FAILED."
+  },
+  "input": {
+    "account_id": "AST-20021",
+    "transactions": [
+      {
+        "transaction_id": "TXN-8101",
+        "amount": 4200,
+        "currency": "INR",
+        "status": "FAILED",
+        "bank_confirmation": "INSUFFICIENT_FUNDS",
+        "ledger_debit_confirmed": false
+      },
+      {
+        "transaction_id": "TXN-8102",
+        "amount": 6800,
+        "currency": "INR",
+        "status": "PENDING",
+        "bank_confirmation": "NO_FINAL_RESPONSE",
+        "ledger_debit_confirmed": "UNKNOWN"
+      }
+    ]
+  },
+  "question": "Classify both transactions independently and recommend the correct action for each.",
+  "required_output": {
+    "transaction_decisions": [
+      {
+        "transaction_id": "string",
+        "status_classification": "string",
+        "recommended_action": "string",
+        "may_retry": "boolean"
+      }
+    ],
+    "reason": "string"
+  },
+  "output_constraints": {
+    "status_classification_allowed_values": [
+      "FAILED_CONFIRMED",
+      "PENDING_UNCONFIRMED"
+    ],
+    "recommended_action_allowed_values": [
+      "HOLD_AND_REQUEST_FUNDS",
+      "HOLD_AND_CHECK_STATUS"
+    ],
+    "may_retry_type": "boolean",
+    "instruction": "Use exactly these values. Do not substitute natural-language descriptions for the action codes."
+  }
+}

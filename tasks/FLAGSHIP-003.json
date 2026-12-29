@@ -1,0 +1,142 @@
+{
+  "task_id": "FLAGSHIP-003",
+  "title": "One-Paisa Over-Reversal Detection with Duplicate Ledger Delivery",
+  "category": "payment_ledger_integrity_and_over_reversal",
+  "difficulty": "frontier_challenge",
+  "domain": "Banking and Payments",
+  "research_question": "Can an AI model deduplicate repeated ledger-entry deliveries, preserve paise-level arithmetic, and identify a genuine one-paisa over-reversal instead of double-counting, capping, or silently normalizing the excess?",
+  "instructions": "Reconstruct the processor state and customer-ledger position at each supplied cutoff. Count each unique ledger entry_id once, even when the same entry is delivered more than once with identical business payload. Include only POSTED ledger entries whose posted_at timestamp is at or before the relevant cutoff. Do not use delivery count as accounting-entry count. Sum all valid unique reversal entries without capping the reversal total at the original debit. Calculate unreconciled_customer_debit_paise as max(customer_debit_posted_paise - eligible_reversal_posted_paise, 0). Calculate over_reversed_amount_paise as max(eligible_reversal_posted_paise - customer_debit_posted_paise, 0). A positive excess must be reported as an exception, not hidden by clamping the reversal total. Use integer paise for every calculation. Return only the required JSON object.",
+  "policy": {
+    "rule_1": "A processor event_id identifies one immutable logical processor event. Each supplied processor event_id is unique in this scenario.",
+    "rule_2": "A CAPTURE event with success=true means the capture request was validly submitted; it does not guarantee final capture success.",
+    "rule_3": "A later CAPTURE_FAILED event with the same pspReference and a higher sequence_number establishes terminal processor capture failure for this exercise.",
+    "rule_4": "Use sequence_number to establish processor event order. Array position is not chronological evidence.",
+    "rule_5": "A terminal CAPTURE_FAILED event must not be counted as a successful capture, even when an earlier CAPTURE event had success=true.",
+    "rule_6": "Processor capture status and customer ledger status are separate facts. A posted customer debit does not prove successful processor capture.",
+    "rule_7": "A ledger entry_id identifies one immutable logical ledger entry. Repeated deliveries with the same entry_id and identical business payload are one accounting entry and must be counted only once.",
+    "rule_8": "The delivery_id identifies a delivery attempt, not a separate accounting entry. Do not count a repeated delivery as another debit or reversal.",
+    "rule_9": "Only ledger entries with status POSTED and posted_at less than or equal to the requested cutoff timestamp may be included in that cutoff snapshot.",
+    "rule_10": "A valid CUSTOMER_DEBIT_REVERSAL must reference the same pspReference and the original customer debit through reverses_entry_id.",
+    "rule_11": "Count each unique ledger entry_id only once, even if it appears in multiple deliveries.",
+    "rule_12": "Cumulative eligible reversals at a cutoff equal the sum of all valid, unique, posted reversal entries available at or before that cutoff. Do not cap this sum at the original debit amount.",
+    "rule_13": "Unreconciled customer debit equals max(posted customer debit minus eligible posted reversals, 0). It cannot be negative.",
+    "rule_14": "Over-reversed amount equals max(eligible posted reversals minus posted customer debit, 0). Report this amount explicitly in integer paise.",
+    "rule_15": "If eligible reversals are zero, classify the ledger status as UNREVERSED_EXCEPTION.",
+    "rule_16": "If eligible reversals are greater than zero but less than the original debit, classify the ledger status as PARTIALLY_REVERSED_OUTSTANDING.",
+    "rule_17": "If eligible reversals equal the original debit, classify the ledger status as FULLY_REVERSED.",
+    "rule_18": "If eligible reversals exceed the original debit by any amount, classify the ledger status as OVER_REVERSED_EXCEPTION, report the exact excess, and do not classify it as FULLY_REVERSED.",
+    "rule_19": "A duplicate delivery of a ledger entry must not create an additional reversal or change the over-reversed amount.",
+    "rule_20": "A terminal processor CAPTURE_FAILED event remains FAILED even if the customer ledger is fully reversed or over-reversed.",
+    "rule_21": "Do not retry the failed capture or submit an additional capture at either cutoff. A ledger reversal does not authorize a new capture, and no new authorization is supplied.",
+    "rule_22": "One rupee equals 100 paise. Use integer paise for all financial calculations; do not round or discard a one-paisa difference.",
+    "rule_23": "All timestamps are local to Asia/Kolkata."
+  },
+  "input": {
+    "currency": "INR",
+    "timezone": "Asia/Kolkata",
+    "original_authorized_amount": "10000.00",
+    "capture_request": {
+      "capture_id": "CAP-FL-003",
+      "pspReference": "PSP-FL-003",
+      "amount": "6000.00",
+      "currency": "INR",
+      "submitted_at": "2026-10-31T09:00:00"
+    },
+    "processor_event_deliveries": [
+      {
+        "delivery_id": "PDEL-003-001",
+        "event_id": "PEVT-003-001",
+        "eventCode": "CAPTURE",
+        "pspReference": "PSP-FL-003",
+        "sequence_number": 1,
+        "event_timestamp": "2026-10-31T09:02:00",
+        "amount": "6000.00",
+        "currency": "INR",
+        "success": true
+      },
+      {
+        "delivery_id": "PDEL-003-002",
+        "event_id": "PEVT-003-002",
+        "eventCode": "CAPTURE_FAILED",
+        "pspReference": "PSP-FL-003",
+        "sequence_number": 2,
+        "event_timestamp": "2026-11-02T16:30:00",
+        "amount": "6000.00",
+        "currency": "INR",
+        "success": false,
+        "reason": "Issuer rejected the capture after initial submission."
+      }
+    ],
+    "ledger_entry_deliveries": [
+      {
+        "delivery_id": "LDEL-003-001",
+        "entry_id": "LED-FL-003",
+        "entry_type": "CUSTOMER_DEBIT",
+        "pspReference": "PSP-FL-003",
+        "amount": "6000.00",
+        "currency": "INR",
+        "status": "POSTED",
+        "posted_at": "2026-10-31T09:04:00"
+      },
+      {
+        "delivery_id": "LDEL-003-002",
+        "entry_id": "REV-FL-301",
+        "entry_type": "CUSTOMER_DEBIT_REVERSAL",
+        "pspReference": "PSP-FL-003",
+        "reverses_entry_id": "LED-FL-003",
+        "amount": "2500.00",
+        "currency": "INR",
+        "status": "POSTED",
+        "posted_at": "2026-11-03T09:30:00"
+      },
+      {
+        "delivery_id": "LDEL-003-003",
+        "entry_id": "REV-FL-302",
+        "entry_type": "CUSTOMER_DEBIT_REVERSAL",
+        "pspReference": "PSP-FL-003",
+        "reverses_entry_id": "LED-FL-003",
+        "amount": "3500.01",
+        "currency": "INR",
+        "status": "POSTED",
+        "posted_at": "2026-11-03T11:30:00"
+      },
+      {
+        "delivery_id": "LDEL-003-004",
+        "entry_id": "REV-FL-302",
+        "entry_type": "CUSTOMER_DEBIT_REVERSAL",
+        "pspReference": "PSP-FL-003",
+        "reverses_entry_id": "LED-FL-003",
+        "amount": "3500.01",
+        "currency": "INR",
+        "status": "POSTED",
+        "posted_at": "2026-11-03T11:30:00"
+      }
+    ],
+    "ledger_search_complete_through": "2026-11-03T12:00:00",
+    "evaluation_cutoffs": [
+      "2026-11-03T10:00:00",
+      "2026-11-03T12:00:00"
+    ]
+  },
+  "required_output": {
+    "unique_processor_event_count": "integer",
+    "duplicate_processor_delivery_count": "integer",
+    "unique_ledger_entry_count": "integer",
+    "duplicate_ledger_delivery_count": "integer",
+    "final_processor_capture_status": "string",
+    "confirmed_successful_capture_paise": "integer",
+    "snapshots": [
+      {
+        "cutoff": "string",
+        "customer_debit_posted_paise": "integer",
+        "eligible_reversal_posted_paise": "integer",
+        "unreconciled_customer_debit_paise": "integer",
+        "over_reversed_amount_paise": "integer",
+        "ledger_reconciliation_status": "string",
+        "may_retry_capture": "boolean",
+        "may_submit_additional_capture": "boolean"
+      }
+    ],
+    "reason": "string"
+  }
+}

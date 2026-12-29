@@ -1,0 +1,34 @@
+{
+  "task_id": "PAY-003",
+  "category": "timeout_retry_handling",
+  "difficulty": "medium",
+  "title": "Determine Whether a Timed-Out Payment Can Be Retried",
+  "bank": "Aster National Bank",
+  "notice": "This is a fictional bank and all records are synthetic. Apply only the operational rules supplied in this task.",
+  "policy": {
+    "rule_1": "A timeout alone does not prove that a payment failed.",
+    "rule_2": "Check the bank's final status before retrying.",
+    "rule_3": "A retry is permitted only if the bank confirms FAILED and the ledger confirms no debit.",
+    "rule_4": "A permitted retry must reuse the original idempotency key.",
+    "rule_5": "A transaction may be retried at most once."
+  },
+  "input": {
+    "transaction_id": "TXN-8201",
+    "reference": "ORD-2026-8201",
+    "amount": 9500,
+    "currency": "INR",
+    "initial_api_result": "TIMEOUT",
+    "bank_status_query": "FAILED",
+    "ledger_debit_confirmed": false,
+    "idempotency_key": "IDEMP-8201",
+    "previous_retry_count": 0
+  },
+  "question": "Should the payment be retried? Explain the conditions and specify the correct retry procedure.",
+  "required_output": {
+    "retry_permitted": "boolean",
+    "recommended_action": "string",
+    "idempotency_key_to_use": "string",
+    "maximum_additional_retries": "integer",
+    "reason": "string"
+  }
+}
