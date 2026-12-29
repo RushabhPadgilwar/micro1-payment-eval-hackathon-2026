@@ -1,0 +1,28 @@
+{
+  "task_id": "FLAGSHIP-002",
+  "unique_processor_event_count": 2,
+  "duplicate_processor_delivery_count": 1,
+  "final_processor_capture_status": "FAILED",
+  "confirmed_successful_capture_paise": 0,
+  "snapshots": [
+    {
+      "cutoff": "2026-11-03T10:00:00",
+      "customer_debit_posted_paise": 600000,
+      "eligible_reversal_posted_paise": 0,
+      "unreconciled_customer_debit_paise": 600000,
+      "ledger_reconciliation_status": "UNREVERSED_EXCEPTION",
+      "may_retry_capture": false,
+      "may_submit_additional_capture": false
+    },
+    {
+      "cutoff": "2026-11-03T12:00:00",
+      "customer_debit_posted_paise": 600000,
+      "eligible_reversal_posted_paise": 600000,
+      "unreconciled_customer_debit_paise": 0,
+      "ledger_reconciliation_status": "FULLY_REVERSED",
+      "may_retry_capture": false,
+      "may_submit_additional_capture": false
+    }
+  ],
+  "reason": "There are two unique processor events and one duplicate delivery. DEL-FL-102 repeats EVT-FL-101 with an identical business payload, so it is one logical event. The CAPTURE event at sequence 1 is an initial submission, while the later CAPTURE_FAILED event at sequence 2 establishes terminal processor failure; confirmed successful capture is zero. For ledger snapshots, posted_at controls eligibility and effective_at is informational only. At the 10:00 AM cutoff, REV-FL-101 has an effective_at of 09:30 but a posted_at of 10:05, so it is not yet posted and must be excluded. Eligible reversals are zero, leaving the full INR 6,000.00 debit unreconciled and the ledger status UNREVERSED_EXCEPTION. By the 12:00 PM cutoff, both REV-FL-101 and REV-FL-102 have posted, totaling INR 6,000.00; the outstanding debit is zero and the ledger is FULLY_REVERSED. The processor remains FAILED. Do not retry or submit another capture because no new authorization is supplied."
+}

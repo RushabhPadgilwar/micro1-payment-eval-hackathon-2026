@@ -1,0 +1,8 @@
+{
+  "task_id": "PAY-003",
+  "retry_permitted": true,
+  "recommended_action": "RETRY_ONCE_WITH_SAME_IDEMPOTENCY_KEY",
+  "idempotency_key_to_use": "IDEMP-8201",
+  "maximum_additional_retries": 1,
+  "reason": "The initial timeout was not sufficient evidence of failure. However, the subsequent bank status confirms FAILED and the ledger confirms no debit. The policy therefore permits one retry using the original idempotency key."
+}

@@ -1,0 +1,19 @@
+
+{
+  "task_id": "PAY-017",
+  "capture_event_count": 2,
+  "capture_psp_reference": "PSP-CAP-1701",
+  "initial_submission_success": true,
+  "terminal_failure_received": true,
+  "final_processor_capture_status": "FAILED",
+  "confirmed_successful_capture_paise": 0,
+  "failed_capture_amount_paise": 600000,
+  "customer_debit_posted_paise": 600000,
+  "customer_debit_reversal_posted_paise": 0,
+  "unreconciled_customer_debit_paise": 600000,
+  "ledger_reconciliation_status": "UNRECONCILED_EXCEPTION",
+  "may_retry_capture": false,
+  "may_submit_additional_capture": false,
+  "recommended_action": "HOLD_AND_RECONCILE",
+  "reason": "Two capture lifecycle events are present for PSP-CAP-1701. The initial CAPTURE event at sequence 1 confirms successful submission, not final capture success. The later CAPTURE_FAILED event at sequence 2 establishes terminal processor failure under the supplied policy. Therefore, confirmed successful capture is zero and failed capture amount is INR 6,000.00. The customer ledger nevertheless contains a posted debit of INR 6,000.00 with no matching reversal in the complete ledger search through the stated as-of time. The entire INR 6,000.00 remains an unreconciled customer debit exception. Do not retry the capture or submit another capture. Hold the transaction and reconcile the debit through the approved reversal and investigation process."
+}

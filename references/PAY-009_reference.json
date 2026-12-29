@@ -1,0 +1,11 @@
+
+{
+  "task_id": "PAY-009",
+  "unique_successful_capture_count": 2,
+  "duplicate_delivery_count": 1,
+  "captured_amount_paise": 850025,
+  "captured_amount_inr": "8500.25",
+  "remaining_authorization_paise": 149975,
+  "exceeds_authorization": false,
+  "reason": "There are three deliveries but only two unique successful capture events. EVT-CAP-001 is delivered twice with an identical payload, so it must be counted once. EVT-CAP-002 is a separate successful capture. The total captured amount is INR 8,500.25, leaving INR 1,499.75 of the INR 10,000.00 authorization. The authorization limit has not been exceeded."
+}

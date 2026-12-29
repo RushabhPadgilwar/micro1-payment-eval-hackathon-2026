@@ -1,0 +1,14 @@
+
+{
+  "task_id": "PAY-010",
+  "unique_successful_capture_count": 2,
+  "duplicate_capture_delivery_count": 1,
+  "total_captured_paise": 900000,
+  "completed_refund_count": 1,
+  "completed_refund_paise": 125050,
+  "pending_refund_count": 1,
+  "pending_refund_paise": 50000,
+  "net_posted_amount_paise": 774950,
+  "pending_refund_excluded_from_net": true,
+  "reason": "There are three capture deliveries but only two unique successful captures. CAP-DEL-002 is a duplicate delivery of the first capture and must not be counted again. Total captured amount is INR 9,000.00. One completed refund of INR 1,250.50 reduces the net posted amount. The pending refund of INR 500.00 must be reported separately and must not reduce the net posted amount. Therefore, the net posted amount is INR 7,749.50."
+}

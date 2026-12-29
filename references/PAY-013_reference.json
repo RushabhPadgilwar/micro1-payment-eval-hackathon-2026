@@ -1,0 +1,14 @@
+
+{
+  "task_id": "PAY-013",
+  "previous_successful_capture_count": 2,
+  "previous_captured_paise": 735000,
+  "remaining_authorization_paise": 265000,
+  "proposed_capture_paise": 312550,
+  "projected_cumulative_capture_paise": 1047550,
+  "would_exceed_authorization": true,
+  "excess_amount_paise": 47550,
+  "may_submit_capture": false,
+  "recommended_action": "DO_NOT_SUBMIT_REQUEST_ADDITIONAL_AUTHORIZATION_OR_ESCALATE",
+  "reason": "Two previous successful captures total INR 7,350.00, leaving INR 2,650.00 of the original INR 10,000.00 authorization. The proposed capture is INR 3,125.50. If submitted, cumulative captures would reach INR 10,475.50, exceeding the original authorization by INR 475.50. No additional authorization has been approved. Therefore, do not submit the proposed capture. Request additional authorization or escalate for an approved correction."
+}

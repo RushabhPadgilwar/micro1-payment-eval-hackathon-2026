@@ -1,0 +1,9 @@
+{
+  "task_id": "PAY-008",
+  "exact_duplicate_candidate": false,
+  "amount_difference": 500,
+  "related_exception": "SAME_REFERENCE_AND_BENEFICIARY_BUT_AMOUNT_MISMATCH",
+  "recommended_action": "HOLD_AND_INVESTIGATE_AMOUNT_DISCREPANCY",
+  "may_resubmit": false,
+  "reason": "Both transactions share the reference, source account and beneficiary, but their amounts differ by INR 500. Therefore, TXN-8702 does not meet the exact duplicate criteria. However, it is a related transaction with an amount discrepancy while the original is settled. Hold the newer transaction and investigate. Do not automatically cancel, reverse or resubmit it."
+}

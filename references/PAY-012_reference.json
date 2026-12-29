@@ -1,0 +1,12 @@
+
+{
+  "task_id": "PAY-012",
+  "processor_capture_status": "UNCONFIRMED",
+  "processor_capture_confirmed": false,
+  "customer_ledger_debit_posted": true,
+  "ledger_debit_paise": 800000,
+  "confirmed_processor_capture_amount_paise": null,
+  "may_retry": false,
+  "recommended_action": "HOLD_AND_RECONCILE",
+  "reason": "The customer ledger confirms a posted debit of INR 8,000. However, this does not independently establish successful processor capture or merchant settlement. The capture request timed out, the processor status query is unavailable, the event history is incomplete, and the settlement report is not yet available. Therefore, processor capture remains UNCONFIRMED. Do not retry or resubmit while the original outcome is unresolved. Hold the transaction and reconcile it when authoritative processor and settlement evidence becomes available."
+}

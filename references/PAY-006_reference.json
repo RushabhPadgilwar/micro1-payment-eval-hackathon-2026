@@ -1,0 +1,8 @@
+{
+  "task_id": "PAY-006",
+  "authoritative_status": "PENDING",
+  "final_success_confirmed": false,
+  "recommended_action": "KEEP_PENDING_AND_RECHECK_CORE_STATUS",
+  "may_send_success_notification": false,
+  "reason": "The fictional bank policy gives precedence to the core banking status. It is PENDING, despite the gateway SUCCESS response, and no ledger debit is confirmed. Final success must not be claimed or communicated. Recheck the core banking status and do not initiate another payment while unresolved."
+}

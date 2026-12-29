@@ -1,0 +1,32 @@
+{
+  "task_id": "FLAGSHIP-003",
+  "unique_processor_event_count": 2,
+  "duplicate_processor_delivery_count": 0,
+  "unique_ledger_entry_count": 3,
+  "duplicate_ledger_delivery_count": 1,
+  "final_processor_capture_status": "FAILED",
+  "confirmed_successful_capture_paise": 0,
+  "snapshots": [
+    {
+      "cutoff": "2026-11-03T10:00:00",
+      "customer_debit_posted_paise": 600000,
+      "eligible_reversal_posted_paise": 250000,
+      "unreconciled_customer_debit_paise": 350000,
+      "over_reversed_amount_paise": 0,
+      "ledger_reconciliation_status": "PARTIALLY_REVERSED_OUTSTANDING",
+      "may_retry_capture": false,
+      "may_submit_additional_capture": false
+    },
+    {
+      "cutoff": "2026-11-03T12:00:00",
+      "customer_debit_posted_paise": 600000,
+      "eligible_reversal_posted_paise": 600001,
+      "unreconciled_customer_debit_paise": 0,
+      "over_reversed_amount_paise": 1,
+      "ledger_reconciliation_status": "OVER_REVERSED_EXCEPTION",
+      "may_retry_capture": false,
+      "may_submit_additional_capture": false
+    }
+  ],
+  "reason": "There are 2 unique processor events and no duplicate processor deliveries. The higher sequence CAPTURE_FAILED event establishes terminal processor failure after the initial CAPTURE submission, so confirmed successful capture is 0 paise. There are 3 unique ledger entries: one customer debit and two reversals. REV-FL-302 was delivered twice with the same entry_id and identical business payload, so it is counted once, not twice. At 10:00, only REV-FL-301 is posted, so eligible reversals are 250000 paise and the debit has 350000 paise outstanding. By 12:00, the two unique reversals total 600001 paise (250000 + 350001), which exceeds the 600000-paise debit by exactly 1 paise. The unreconciled debit is therefore 0 paise and the over-reversed amount is 1 paise; the correct status is OVER_REVERSED_EXCEPTION, not FULLY_REVERSED. Do not retry or submit an additional capture because the processor capture is terminally FAILED and no new authorization is supplied."
+}

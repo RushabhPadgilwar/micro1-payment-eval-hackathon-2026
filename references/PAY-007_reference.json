@@ -1,0 +1,8 @@
+{
+  "task_id": "PAY-007",
+  "amount_mismatch": true,
+  "difference": 112500,
+  "recommended_action": "STOP_FURTHER_PROCESSING_AND_ESCALATE",
+  "automatic_refund_or_reversal": false,
+  "reason": "The executed amount of INR 125,000 exceeds the authorized amount of INR 12,500 by INR 112,500. The transaction is still processing and no debit is confirmed. Stop further processing and escalate the mismatch. Do not automatically issue a refund or reversal."
+}

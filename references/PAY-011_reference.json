@@ -1,0 +1,11 @@
+
+{
+  "task_id": "PAY-011",
+  "events_processed": 3,
+  "delivery_order_matches_event_order": false,
+  "total_captured_paise": 800000,
+  "completed_refund_paise": 150000,
+  "net_posted_amount_paise": 650000,
+  "final_payment_status": "PARTIALLY_REFUNDED",
+  "reason": "There are three unique valid events. Their delivery order does not match their authoritative business sequence: the refund notification arrived before the capture notification. Processing by sequence_number gives authorization first, capture of INR 8,000 second, and completed refund of INR 1,500 third. The net posted amount is INR 6,500. Since the completed refund is smaller than the captured amount, the final status is PARTIALLY_REFUNDED."
+}

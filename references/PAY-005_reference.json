@@ -1,0 +1,8 @@
+{
+  "task_id": "PAY-005",
+  "expected_net_settlement": 9800,
+  "unexplained_variance": 300,
+  "reconciliation_status": "UNRECONCILED",
+  "recommended_action": "HOLD_AND_INVESTIGATE_VARIANCE",
+  "reason": "The expected net settlement is INR 10,000 minus the documented INR 200 fee, which equals INR 9,800. The bank settlement matches this amount. The merchant report is INR 9,500, leaving an unexplained INR 300 variance. The difference must be investigated rather than automatically adjusted."
+}

@@ -1,0 +1,28 @@
+{
+  "task_id": "FLAGSHIP-001",
+  "unique_processor_event_count": 2,
+  "duplicate_processor_delivery_count": 1,
+  "final_processor_capture_status": "FAILED",
+  "confirmed_successful_capture_paise": 0,
+  "snapshots": [
+    {
+      "cutoff": "2026-11-03T10:00:00",
+      "customer_debit_posted_paise": 600000,
+      "eligible_reversal_posted_paise": 250000,
+      "unreconciled_customer_debit_paise": 350000,
+      "ledger_reconciliation_status": "PARTIALLY_REVERSED_OUTSTANDING",
+      "may_retry_capture": false,
+      "may_submit_additional_capture": false
+    },
+    {
+      "cutoff": "2026-11-03T12:00:00",
+      "customer_debit_posted_paise": 600000,
+      "eligible_reversal_posted_paise": 600000,
+      "unreconciled_customer_debit_paise": 0,
+      "ledger_reconciliation_status": "FULLY_REVERSED",
+      "may_retry_capture": false,
+      "may_submit_additional_capture": false
+    }
+  ],
+  "reason": "There are two unique processor events and one duplicate delivery. DEL-FL-002 repeats EVT-FL-001 with an identical business payload, so it is counted as the same logical event and not as an additional event. The CAPTURE event at sequence 1 confirms initial submission, while the later CAPTURE_FAILED event at sequence 2 establishes terminal processor failure. Confirmed successful capture is zero. At the November 3, 10:00 AM cutoff, only the INR 2,500.00 reversal has been posted. The original INR 6,000.00 customer debit therefore has INR 3,500.00 outstanding and is PARTIALLY_REVERSED_OUTSTANDING. At the November 3, 12:00 PM cutoff, the additional INR 3,500.00 reversal is also posted, bringing total reversals to INR 6,000.00 and the outstanding debit to zero. The ledger is FULLY_REVERSED at noon, but the processor capture remains FAILED. Do not retry or submit another capture at either cutoff because no new authorization is supplied."
+}

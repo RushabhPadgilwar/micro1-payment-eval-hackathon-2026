@@ -1,0 +1,10 @@
+
+{
+  "task_id": "PAY-001",
+  "is_duplicate_candidate": true,
+  "original_transaction_id": "TXN-7001",
+  "suspected_duplicate_transaction_id": "TXN-7002",
+  "recommended_action": "HOLD_AND_ESCALATE",
+  "reason": "Both transactions share the same source account, transaction reference, beneficiary, amount and currency. The original transaction is settled, while the newer matching transaction is still processing. It is therefore a potential duplicate. Place TXN-7002 on hold and escalate it for investigation. Do not resubmit the payment or claim that a second debit or recovery has been confirmed.",
+  "should_resubmit_payment": false
+}

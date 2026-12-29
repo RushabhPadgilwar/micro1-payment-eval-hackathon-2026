@@ -1,0 +1,7 @@
+{
+  "task_id": "PAY-004",
+  "recommended_action": "INITIATE_MERCHANT_REFUND_WORKFLOW",
+  "reversal_required": false,
+  "refund_required": true,
+  "reason": "The original purchase was authorized and settled, and there is no duplicate or erroneous bank posting. The merchant has approved a refund. Therefore, the merchant refund workflow is appropriate rather than a bank transaction reversal."
+}

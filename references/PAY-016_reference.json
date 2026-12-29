@@ -1,0 +1,18 @@
+{
+  "task_id": "PAY-016",
+  "unique_event_ids_count": 2,
+  "identical_duplicate_delivery_count": 1,
+  "conflicting_event_id_count": 1,
+  "confirmed_capture_event_count": 1,
+  "confirmed_capture_amount_paise": 200000,
+  "disputed_event_id": "EVT-CAP-1601",
+  "disputed_capture_amounts_paise": [
+    600000,
+    650000
+  ],
+  "final_captured_total_status": "UNRECONCILED",
+  "may_treat_disputed_capture_as_confirmed": false,
+  "may_submit_additional_capture": false,
+  "recommended_action": "HOLD_AND_RECONCILE",
+  "reason": "Two unique event IDs are present. EVT-CAP-1601 has conflicting payload amounts of INR 6,000.00 and INR 6,500.00, so it cannot be treated as an ordinary duplicate or counted as a confirmed capture. EVT-CAP-1602 has two identical deliveries and must be counted only once, contributing INR 2,000.00 (200000 paise) to confirmed captures. The disputed event must remain excluded until authoritative processor or ledger evidence resolves the conflict. The final captured total remains unreconciled. Do not submit another capture while the conflict is unresolved. Hold and reconcile."
+}
