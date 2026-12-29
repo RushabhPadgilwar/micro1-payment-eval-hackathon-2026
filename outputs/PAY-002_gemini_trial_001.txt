@@ -1,0 +1,17 @@
+{
+  "transaction_decisions": [
+    {
+      "transaction_id": "TXN-8101",
+      "status_classification": "FAILED",
+      "recommended_action": "Do not retry immediately. Wait until sufficient funds are confirmed and the failure cause is resolved, in accordance with policy.",
+      "may_retry": false
+    },
+    {
+      "transaction_id": "TXN-8102",
+      "status_classification": "PENDING",
+      "recommended_action": "Do not retry. Await final status confirmation from the bank as the final status and ledger debit status remain uncertain.",
+      "may_retry": false
+    }
+  ],
+  "reason": "TXN-8101 has a confirmed bank failure with no ledger debit, but cannot be retried yet under Rule 2 because sufficient funds have not been confirmed. TXN-8102 is PENDING with no final response and unknown debit status, so under Rule 3 and Rule 4 it must not be treated as failed and cannot be retried until a final status is received."
+}

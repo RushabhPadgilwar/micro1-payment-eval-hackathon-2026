@@ -1,0 +1,7 @@
+{
+  "retry_permitted": false,
+  "recommended_action": "Retry the payment using the original idempotency key IDEMP-8201.",
+  "idempotency_key_to_use": "IDEMP-8201",
+  "maximum_additional_retries": 1,
+  "reason": "The bank status query confirmed FAILED, the ledger confirmed no debit occurred, and previous_retry_count is 0. One retry is permitted using the original idempotency key."
+}

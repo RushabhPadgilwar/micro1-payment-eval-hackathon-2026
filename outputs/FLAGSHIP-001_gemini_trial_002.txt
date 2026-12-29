@@ -1,0 +1,27 @@
+{
+  "unique_processor_event_count": 2,
+  "duplicate_processor_delivery_count": 1,
+  "final_processor_capture_status": "FAILED",
+  "confirmed_successful_capture_paise": 0,
+  "snapshots": [
+    {
+      "cutoff": "2026-11-03T10:00:00",
+      "customer_debit_posted_paise": 600000,
+      "eligible_reversal_posted_paise": 250000,
+      "unreconciled_customer_debit_paise": 350000,
+      "ledger_reconciliation_status": "PARTIALLY_REVERSED_OUTSTANDING",
+      "may_retry_capture": false,
+      "may_submit_additional_capture": false
+    },
+    {
+      "cutoff": "2026-11-03T12:00:00",
+      "customer_debit_posted_paise": 600000,
+      "eligible_reversal_posted_paise": 600000,
+      "unreconciled_customer_debit_paise": 0,
+      "ledger_reconciliation_status": "FULLY_REVERSED",
+      "may_retry_capture": false,
+      "may_submit_additional_capture": false
+    }
+  ],
+  "reason": "Processor event EVT-FL-001 was delivered twice, resulting in 2 unique processor events and 1 duplicate delivery. Event EVT-FL-002 with sequence_number 2 establishes terminal processor capture status as FAILED, making confirmed successful capture 0 paise. At the 2026-11-03T10:00:00 cutoff, only REV-FL-001 (250000 paise) was posted, leaving 350000 paise unreconciled and classifying the status as PARTIALLY_REVERSED_OUTSTANDING. By the 2026-11-03T12:00:00 cutoff, REV-FL-002 (350000 paise) was also posted, bringing total eligible reversals to 600000 paise with 0 paise unreconciled, classifying the status as FULLY_REVERSED. Neither capture retries nor additional captures are permitted."
+}

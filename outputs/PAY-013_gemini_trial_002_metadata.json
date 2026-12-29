@@ -1,0 +1,11 @@
+{
+  "task_id": "PAY-013",
+  "model": "gemini-3.6-flash",
+  "api_method": "models.generate_content",
+  "trial": 2,
+  "timestamp_utc": "2026-11-03T00:00:18.946867+00:00",
+  "request_timeout_ms": 120000,
+  "max_request_attempts": 3,
+  "output_file": "PAY-013_gemini_trial_002.txt",
+  "status": "SUCCESS"
+}

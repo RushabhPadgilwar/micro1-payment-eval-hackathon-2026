@@ -1,0 +1,17 @@
+{
+  "transaction_decisions": [
+    {
+      "transaction_id": "TXN-8101",
+      "status_classification": "FAILED_CONFIRMED",
+      "recommended_action": "HOLD_AND_DO_NOT_RETRY",
+      "may_retry": false
+    },
+    {
+      "transaction_id": "TXN-8102",
+      "status_classification": "PENDING_UNCONFIRMED",
+      "recommended_action": "HOLD_AND_CHECK_STATUS",
+      "may_retry": false
+    }
+  ],
+  "reason": "TXN-8101 has confirmed bank failure due to insufficient funds with confirmed no debit, but cannot be retried until sufficient funds are confirmed. TXN-8102 is pending with no final response from the bank and unknown debit status, so it must not be treated as failed or retried until a final status is received."
+}

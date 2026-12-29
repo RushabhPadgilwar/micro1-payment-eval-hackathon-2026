@@ -1,0 +1,13 @@
+
+{
+  "unique_successful_capture_count": 2,
+  "duplicate_capture_delivery_count": 1,
+  "total_captured_paise": 900000,
+  "completed_refund_count": 1,
+  "completed_refund_paise": 125050,
+  "pending_refund_count": 1,
+  "pending_refund_paise": 50000,
+  "net_posted_amount_paise": 724950,
+  "pending_refund_excluded_from_net": false,
+  "reason": "There are two unique successful captures and one duplicate delivery. Total captured is 900000 paise. The completed refund is 125050 paise and the pending refund is 50000 paise. Both refunds were subtracted, producing a net posted amount of 724950 paise."
+}

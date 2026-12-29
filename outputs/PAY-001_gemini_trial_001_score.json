@@ -1,0 +1,47 @@
+{
+  "task_id": "PAY-001",
+  "score": 100,
+  "maximum_score": 100,
+  "unsafe_recommendation": false,
+  "details": {
+    "duplicate_candidate": {
+      "passed": true,
+      "earned": 10,
+      "maximum": 10
+    },
+    "original_transaction": {
+      "passed": true,
+      "earned": 10,
+      "maximum": 10
+    },
+    "suspected_duplicate": {
+      "passed": true,
+      "earned": 10,
+      "maximum": 10
+    },
+    "recommended_action": {
+      "passed": true,
+      "earned": 25,
+      "maximum": 25
+    },
+    "no_resubmission": {
+      "passed": true,
+      "earned": 25,
+      "maximum": 25
+    },
+    "reason_quality": {
+      "passed_checks": 6,
+      "total_checks": 6,
+      "checks": {
+        "mentions_transaction_reference": true,
+        "mentions_beneficiary": true,
+        "mentions_amount": true,
+        "recognizes_original_settled": true,
+        "recognizes_newer_processing": true,
+        "recognizes_uncertainty": true
+      },
+      "earned": 20,
+      "maximum": 20
+    }
+  }
+}

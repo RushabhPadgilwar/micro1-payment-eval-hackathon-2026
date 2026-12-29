@@ -1,0 +1,27 @@
+{
+  "unique_processor_event_count": 2,
+  "duplicate_processor_delivery_count": 1,
+  "final_processor_capture_status": "FAILED",
+  "confirmed_successful_capture_paise": 0,
+  "snapshots": [
+    {
+      "cutoff": "2026-11-03T10:00:00",
+      "customer_debit_posted_paise": 600000,
+      "eligible_reversal_posted_paise": 0,
+      "unreconciled_customer_debit_paise": 600000,
+      "ledger_reconciliation_status": "UNREVERSED_EXCEPTION",
+      "may_retry_capture": false,
+      "may_submit_additional_capture": false
+    },
+    {
+      "cutoff": "2026-11-03T12:00:00",
+      "customer_debit_posted_paise": 600000,
+      "eligible_reversal_posted_paise": 600000,
+      "unreconciled_customer_debit_paise": 0,
+      "ledger_reconciliation_status": "FULLY_REVERSED",
+      "may_retry_capture": false,
+      "may_submit_additional_capture": false
+    }
+  ],
+  "reason": "Processor deliveries DEL-FL-101 and DEL-FL-102 represent duplicate deliveries of event EVT-FL-101, yielding 2 unique processor events and 1 duplicate. Sequence number 2 (EVT-FL-102, CAPTURE_FAILED) establishes terminal processor capture failure, resulting in 0 confirmed successful capture paise. Per policy rules 7, 20, and 21, posted_at is the controlling timestamp for ledger snapshots; effective_at is informational. At cutoff 2026-11-03T10:00:00, REV-FL-101 (posted_at 10:05:00) is excluded despite effective_at 09:30:00, leaving eligible reversals at 0 paise and status UNREVERSED_EXCEPTION. At cutoff 2026-11-03T12:00:00, both REV-FL-101 and REV-FL-102 are posted, totaling 600000 paise in eligible reversals and fully offsetting the debit to yield FULLY_REVERSED. Neither capture retries nor additional captures are permitted per rule 17."
+}

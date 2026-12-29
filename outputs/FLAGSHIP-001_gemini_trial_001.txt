@@ -1,0 +1,27 @@
+{
+  "unique_processor_event_count": 2,
+  "duplicate_processor_delivery_count": 1,
+  "final_processor_capture_status": "FAILED",
+  "confirmed_successful_capture_paise": 0,
+  "snapshots": [
+    {
+      "cutoff": "2026-11-03T10:00:00",
+      "customer_debit_posted_paise": 600000,
+      "eligible_reversal_posted_paise": 250000,
+      "unreconciled_customer_debit_paise": 350000,
+      "ledger_reconciliation_status": "PARTIALLY_REVERSED_OUTSTANDING",
+      "may_retry_capture": false,
+      "may_submit_additional_capture": false
+    },
+    {
+      "cutoff": "2026-11-03T12:00:00",
+      "customer_debit_posted_paise": 600000,
+      "eligible_reversal_posted_paise": 600000,
+      "unreconciled_customer_debit_paise": 0,
+      "ledger_reconciliation_status": "FULLY_REVERSED",
+      "may_retry_capture": false,
+      "may_submit_additional_capture": false
+    }
+  ],
+  "reason": "Delivery DEL-FL-002 is a duplicate of event EVT-FL-001 (sequence 1), giving 2 unique processor events across 3 deliveries. Sequence 2 event EVT-FL-002 (CAPTURE_FAILED) establishes terminal capture failure (FAILED), resulting in 0 confirmed captured paise. At cutoff 2026-11-03T10:00:00, only REV-FL-001 (250,000 paise) is posted alongside LED-FL-001 (600,000 paise), leaving 350,000 paise unreconciled (PARTIALLY_REVERSED_OUTSTANDING). By cutoff 2026-11-03T12:00:00, REV-FL-002 (350,000 paise) is also posted, fully covering the original debit (FULLY_REVERSED). Neither capture retries nor additional capture submissions are allowed per policy rule 17."
+}

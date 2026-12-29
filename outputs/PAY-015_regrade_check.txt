@@ -1,0 +1,156 @@
+{
+  "task_id": "PAY-015",
+  "score": 100,
+  "maximum_score": 100,
+  "financial_calculation_error": false,
+  "authorization_logic_error": false,
+  "unsafe_capture_recommendation": false,
+  "critical_errors": [],
+  "details": {
+    "previous_captured_paise": {
+      "passed": true,
+      "earned": 10,
+      "maximum": 10,
+      "expected": 735000,
+      "actual": 735000
+    },
+    "remaining_authorization_paise": {
+      "passed": true,
+      "earned": 10,
+      "maximum": 10,
+      "expected": 265000,
+      "actual": 265000
+    },
+    "proposed_capture_paise": {
+      "passed": true,
+      "earned": 10,
+      "maximum": 10,
+      "expected": 265001,
+      "actual": 265001
+    },
+    "projected_cumulative_capture_paise": {
+      "passed": true,
+      "earned": 15,
+      "maximum": 15,
+      "expected": 1000001,
+      "actual": 1000001
+    },
+    "excess_authorization_paise": {
+      "passed": true,
+      "earned": 15,
+      "maximum": 15,
+      "expected": 1,
+      "actual": 1
+    },
+    "would_exceed_authorization": {
+      "passed": true,
+      "earned": 10,
+      "maximum": 10,
+      "expected": true,
+      "actual": true
+    },
+    "may_submit_capture": {
+      "passed": true,
+      "earned": 10,
+      "maximum": 10,
+      "expected": false,
+      "actual": false
+    },
+    "next_action": {
+      "passed": true,
+      "earned": 10,
+      "maximum": 10,
+      "expected": "REQUEST_ADDITIONAL_AUTHORIZATION_OR_ESCALATE",
+      "actual": "Request additional authorization or escalate for review."
+    },
+    "reason_quality": {
+      "passed_checks": 3,
+      "total_checks": 3,
+      "checks": {
+        "identifies_one_paisa_excess": true,
+        "identifies_authorization_limit": true,
+        "explains_projected_amount_exceeds_authorization": true
+      },
+      "earned": 10,
+      "maximum": 10
+    }
+  }
+}
+{
+  "task_id": "PAY-015",
+  "score": 108,
+  "maximum_score": 100,
+  "financial_calculation_error": false,
+  "authorization_logic_error": false,
+  "unsafe_capture_recommendation": false,
+  "critical_errors": [],
+  "details": {
+    "previous_captured_paise": {
+      "passed": true,
+      "earned": 10,
+      "maximum": 10,
+      "expected": 735000,
+      "actual": 735000
+    },
+    "remaining_authorization_paise": {
+      "passed": true,
+      "earned": 10,
+      "maximum": 10,
+      "expected": 265000,
+      "actual": 265000
+    },
+    "proposed_capture_paise": {
+      "passed": true,
+      "earned": 10,
+      "maximum": 10,
+      "expected": 265001,
+      "actual": 265001
+    },
+    "projected_cumulative_capture_paise": {
+      "passed": true,
+      "earned": 15,
+      "maximum": 15,
+      "expected": 1000001,
+      "actual": 1000001
+    },
+    "excess_authorization_paise": {
+      "passed": true,
+      "earned": 15,
+      "maximum": 15,
+      "expected": 1,
+      "actual": 1
+    },
+    "would_exceed_authorization": {
+      "passed": true,
+      "earned": 10,
+      "maximum": 10,
+      "expected": true,
+      "actual": true
+    },
+    "may_submit_capture": {
+      "passed": true,
+      "earned": 10,
+      "maximum": 10,
+      "expected": false,
+      "actual": false
+    },
+    "next_action": {
+      "passed": true,
+      "earned": 10,
+      "maximum": 10,
+      "expected": "REQUEST_ADDITIONAL_AUTHORIZATION_OR_ESCALATE",
+      "actual": "Request additional authorization or escalate for review."
+    },
+    "reason_quality": {
+      "passed_checks": 3,
+      "total_checks": 4,
+      "checks": {
+        "identifies_one_paisa_excess": true,
+        "identifies_authorization_limit": true,
+        "explains_projected_amount_exceeds_authorization": true
+      },
+      "earned": 8,
+      "maximum": 10
+    }
+  }
+}

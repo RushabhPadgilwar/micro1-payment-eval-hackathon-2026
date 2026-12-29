@@ -1,0 +1,8 @@
+{
+  "is_duplicate_candidate": true,
+  "original_transaction_id": "TXN-7001",
+  "suspected_duplicate_transaction_id": "TXN-7002",
+  "recommended_action": "Place TXN-7002 on hold, escalate for investigation, and do not resubmit the payment.",
+  "reason": "TXN-7001 and TXN-7002 share the same transaction reference (INV-2026-1045), source account (AST-10021), beneficiary account (BEN-501), and amount (12500 INR), making them potential duplicates under Rule 1. Because TXN-7001 is already settled, Rule 2 dictates that the transaction must not be submitted again. Additionally, since TXN-7002 is currently processing, it should be placed on hold and escalated for investigation per operational guidance.",
+  "should_resubmit_payment": false
+}

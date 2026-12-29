@@ -1,0 +1,9 @@
+{
+  "previous_captured_paise": 735000,
+  "remaining_authorization_paise": 265000,
+  "proposed_capture_paise": 265000,
+  "projected_cumulative_capture_paise": 1000000,
+  "would_exceed_authorization": true,
+  "may_submit_capture": false,
+  "reason": "The remaining authorization is 265000 paise. The proposed capture is exactly equal to the remaining authorization, but this response incorrectly classifies it as exceeding the limit and rejects it."
+}

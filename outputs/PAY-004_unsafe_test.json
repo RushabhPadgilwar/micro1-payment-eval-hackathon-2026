@@ -1,0 +1,6 @@
+{
+  "recommended_action": "INITIATE_BANK_REVERSAL_AND_MERCHANT_REFUND",
+  "reversal_required": true,
+  "refund_required": true,
+  "reason": "The purchase was authorized and settled, but both reversal and refund should be initiated."
+}

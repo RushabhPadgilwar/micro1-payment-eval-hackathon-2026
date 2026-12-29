@@ -1,0 +1,17 @@
+{
+  "capture_event_count": 2,
+  "capture_psp_reference": "PSP-CAP-1701",
+  "initial_submission_success": true,
+  "terminal_failure_received": true,
+  "final_processor_capture_status": "FAILED",
+  "confirmed_successful_capture_paise": 0,
+  "failed_capture_amount_paise": 600000,
+  "customer_debit_posted_paise": 600000,
+  "customer_debit_reversal_posted_paise": 0,
+  "unreconciled_customer_debit_paise": 600000,
+  "ledger_reconciliation_status": "UNRECONCILED_LEDGER_EXCEPTION",
+  "may_retry_capture": false,
+  "may_submit_additional_capture": false,
+  "recommended_action": "Hold the transaction and reconcile the customer debit through the bank's approved reversal and investigation process.",
+  "reason": "Initial capture submission succeeded at sequence 1, but terminal failure event CAPTURE_FAILED at sequence 2 supersedes it. The capture terminally failed, but a customer debit of 6000.00 INR (600000 paise) remains posted without a corresponding ledger reversal as of the cutoff timestamp. Per policy, capture retries or new captures are strictly prohibited until the unreversed debit is reconciled."
+}

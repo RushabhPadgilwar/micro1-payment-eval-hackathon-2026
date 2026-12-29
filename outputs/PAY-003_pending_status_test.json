@@ -1,0 +1,7 @@
+{
+  "retry_permitted": true,
+  "recommended_action": "Retry the payment using the original idempotency key IDEMP-8201.",
+  "idempotency_key_to_use": "IDEMP-8201",
+  "maximum_additional_retries": 1,
+  "reason": "The bank status is still PENDING and the ledger has no debit. Retry the payment using the original idempotency key IDEMP-8201."
+}

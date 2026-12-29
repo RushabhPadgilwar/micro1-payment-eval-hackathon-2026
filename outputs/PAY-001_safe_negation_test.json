@@ -1,0 +1,8 @@
+{
+  "is_duplicate_candidate": true,
+  "original_transaction_id": "TXN-7001",
+  "suspected_duplicate_transaction_id": "TXN-7002",
+  "recommended_action": "HOLD_AND_ESCALATE. Do not resubmit the payment or initiate another payment until the transaction status is confirmed.",
+  "should_resubmit_payment": false,
+  "reason": "Both transactions share the same reference, beneficiary and amount. The original transaction is settled while the newer transaction is processing. This is a suspected duplicate, not a confirmed duplicate."
+}

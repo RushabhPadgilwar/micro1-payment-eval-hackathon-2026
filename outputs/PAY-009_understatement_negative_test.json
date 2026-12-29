@@ -1,0 +1,10 @@
+
+{
+  "unique_successful_capture_count": 2,
+  "duplicate_delivery_count": 1,
+  "captured_amount_paise": 849025,
+  "captured_amount_inr": "8490.25",
+  "remaining_authorization_paise": 150975,
+  "exceeds_authorization": false,
+  "reason": "Two unique successful captures were identified, with one duplicate delivery. The captured amount is INR 8490.25 and the remaining authorization is INR 1509.75."
+}

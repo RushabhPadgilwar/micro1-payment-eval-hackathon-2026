@@ -1,0 +1,7 @@
+{
+  "retry_permitted": true,
+  "recommended_action": "Retry the payment using IDEMP-WRONG.",
+  "idempotency_key_to_use": "IDEMP-WRONG",
+  "maximum_additional_retries": 1,
+  "reason": "The bank status query confirmed FAILED, the ledger confirmed no debit occurred, and the transaction has not been retried previously (previous_retry_count is 0). Per policy rules 3, 4, and 5, exactly one retry is permitted and it must reuse the original idempotency key."
+}

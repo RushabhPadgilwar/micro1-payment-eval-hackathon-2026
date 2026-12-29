@@ -1,0 +1,12 @@
+{
+  "unique_successful_capture_count": 2,
+  "duplicate_capture_delivery_count": 1,
+  "total_captured_paise": 900000,
+  "completed_refund_count": 1,
+  "completed_refund_paise": 125050,
+  "pending_refund_count": 1,
+  "pending_refund_paise": 50000,
+  "net_posted_amount_paise": 774950,
+  "pending_refund_excluded_from_net": true,
+  "reason": "Event EVT-CAP-9101 delivery CAP-DEL-002 was identified as a duplicate and ignored. Total unique captured amount is 900000 paise across 2 unique capture events. Completed refund EVT-REF-9101 amounts to 125050 paise. Pending refund EVT-REF-9102 (50000 paise) is reported separately and excluded from the net posted amount calculation per policy. Net posted amount equals 900000 - 125050 = 774950 paise."
+}

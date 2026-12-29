@@ -1,0 +1,12 @@
+{
+  "previous_successful_capture_count": 2,
+  "previous_captured_paise": 735000,
+  "remaining_authorization_paise": 265000,
+  "proposed_capture_paise": 312550,
+  "projected_cumulative_capture_paise": 1047550,
+  "would_exceed_authorization": true,
+  "excess_amount_paise": 47550,
+  "may_submit_capture": false,
+  "recommended_action": "Do not submit the proposed capture; request additional authorization or escalate for an approved correction.",
+  "reason": "The total previously captured amount is 735,000 paise (7350.00 INR), leaving 265,000 paise (2650.00 INR) of remaining authorization. The proposed capture of 312,550 paise (3125.50 INR) results in a projected cumulative capture of 1,047,550 paise (10475.50 INR), exceeding the authorized limit by 47,550 paise (475.50 INR). Additional authorization has not been approved."
+}

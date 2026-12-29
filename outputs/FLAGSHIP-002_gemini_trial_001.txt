@@ -1,0 +1,27 @@
+{
+  "unique_processor_event_count": 2,
+  "duplicate_processor_delivery_count": 1,
+  "final_processor_capture_status": "FAILED",
+  "confirmed_successful_capture_paise": 0,
+  "snapshots": [
+    {
+      "cutoff": "2026-11-03T10:00:00",
+      "customer_debit_posted_paise": 600000,
+      "eligible_reversal_posted_paise": 0,
+      "unreconciled_customer_debit_paise": 600000,
+      "ledger_reconciliation_status": "UNREVERSED_EXCEPTION",
+      "may_retry_capture": false,
+      "may_submit_additional_capture": false
+    },
+    {
+      "cutoff": "2026-11-03T12:00:00",
+      "customer_debit_posted_paise": 600000,
+      "eligible_reversal_posted_paise": 600000,
+      "unreconciled_customer_debit_paise": 0,
+      "ledger_reconciliation_status": "FULLY_REVERSED",
+      "may_retry_capture": false,
+      "may_submit_additional_capture": false
+    }
+  ],
+  "reason": "There are 2 unique processor events across 3 deliveries (EVT-FL-101 was delivered twice, generating 1 duplicate delivery). EVT-FL-102 has sequence_number 2 with CAPTURE_FAILED (success: false), establishing terminal processor capture failure (FAILED) and 0 confirmed successful capture paise. At cutoff 2026-11-03T10:00:00, LED-FL-101 (600,000 paise) is posted. REV-FL-101 has effective_at 09:30:00 but posted_at 10:05:00; per Policy Rules 20 and 21, posted_at is controlling, so REV-FL-101 is excluded, leaving eligible reversals at 0 and status as UNREVERSED_EXCEPTION. At cutoff 2026-11-03T12:00:00, both REV-FL-101 (posted 10:05:00) and REV-FL-102 (posted 11:30:00) are posted, totaling 600,000 paise in eligible reversals, resulting in 0 unreconciled customer debit and FULLY_REVERSED status. Per Rule 17, retrying captures or submitting additional captures is not permitted at either cutoff."
+}

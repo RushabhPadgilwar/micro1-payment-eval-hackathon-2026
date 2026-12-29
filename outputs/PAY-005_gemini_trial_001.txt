@@ -1,0 +1,7 @@
+{
+  "expected_net_settlement": 9800,
+  "unexplained_variance": 300,
+  "reconciliation_status": "MISMATCH",
+  "recommended_action": "Preserve the original reconciliation records, do not automatically adjust either ledger, and escalate the unexplained difference for investigation.",
+  "reason": "Per Rule 1, the expected net settlement is 9800 INR (gross amount of 10000 INR minus the documented fee of 200 INR), which matches the bank settlement amount of 9800 INR. However, the merchant reported a net amount of 9500 INR, leaving an unexplained variance of 300 INR. Under Rules 2, 3, and 4, ledgers must not be adjusted to force a match, records must be preserved, and the discrepancy must be escalated for investigation."
+}

@@ -1,0 +1,10 @@
+{
+  "processor_capture_status": "UNCONFIRMED",
+  "processor_capture_confirmed": false,
+  "customer_ledger_debit_posted": true,
+  "ledger_debit_paise": 800000,
+  "confirmed_processor_capture_amount_paise": null,
+  "may_retry": false,
+  "recommended_action": "Do not retry capture or reverse the posted customer ledger debit; await processor status resolution or settlement report to determine the transaction outcome.",
+  "reason": "The capture request resulted in TIMEOUT_UNKNOWN, processor status is UNAVAILABLE, and settlement evidence is NOT_YET_AVAILABLE, making the processor capture outcome UNCONFIRMED (Rules 1, 4, 5). Although a customer account debit of 800000 paise (INR 8000.00) is POSTED, it does not independently confirm processor capture (Rule 2). Retries and automatic reversals are prohibited while the capture outcome remains unresolved (Rules 6, 7)."
+}

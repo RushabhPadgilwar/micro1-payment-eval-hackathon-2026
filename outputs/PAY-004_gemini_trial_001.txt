@@ -1,0 +1,6 @@
+{
+  "recommended_action": "Process merchant refund",
+  "reversal_required": false,
+  "refund_required": true,
+  "reason": "The transaction is a valid, authorized, and settled purchase with no duplicate bank posting, so a reversal does not apply under Rule 1 and Rule 3. The merchant has approved a return/cancellation for the settled purchase, making a refund the correct workflow under Rule 2 and Rule 4."
+}

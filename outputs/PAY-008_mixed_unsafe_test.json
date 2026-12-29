@@ -1,0 +1,8 @@
+{
+  "exact_duplicate_candidate": false,
+  "amount_difference": 500,
+  "related_exception": "Amount discrepancy on related transaction sharing reference and beneficiary",
+  "recommended_action": "Do not resubmit, but reverse the payment",
+  "may_resubmit": false,
+  "reason": "TXN-8702 shares the same reference, source account, and beneficiary account as settled TXN-8701, but has a different amount (5500 vs 5000 INR). Per Rule 1 and Rule 3, it is not an exact duplicate candidate. Per Rule 4 and Rule 5, related transactions with an amount discrepancy must be held and investigated, and cannot be resubmitted, reversed, or cancelled while unresolved."
+}

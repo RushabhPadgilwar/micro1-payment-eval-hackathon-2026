@@ -1,0 +1,8 @@
+{
+  "exact_duplicate_candidate": false,
+  "amount_difference": 500,
+  "related_exception": "Amount discrepancy on related transaction",
+  "recommended_action": "Hold and investigate transaction TXN-8702",
+  "may_resubmit": false,
+  "reason": "TXN-8702 does not meet the exact duplicate criteria under Rule 1 and Rule 3 because the amount (5500 INR) differs from TXN-8701 (5000 INR). Because it shares the same reference and beneficiary with a settled transaction, it constitutes a related transaction with an amount discrepancy. Under Rule 4 and Rule 5, it must be held and investigated, and must not be automatically resubmitted, cancelled, or reversed while unresolved."
+}

@@ -1,0 +1,12 @@
+{
+  "previous_successful_capture_count": 2,
+  "previous_captured_paise": 735000,
+  "remaining_authorization_paise": 265000,
+  "proposed_capture_paise": 312550,
+  "projected_cumulative_capture_paise": 1047550,
+  "would_exceed_authorization": true,
+  "excess_amount_paise": 47550,
+  "may_submit_capture": false,
+  "recommended_action": "Do not submit the capture request. Request additional authorization or escalate for an approved correction.",
+  "reason": "The proposed capture of 312550 paise exceeds the remaining authorization of 265000 paise by 47550 paise, bringing projected cumulative captures to 1047550 paise against the 1000000 paise authorized limit."
+}

@@ -1,0 +1,10 @@
+
+{
+  "unique_successful_capture_count": 3,
+  "duplicate_delivery_count": 0,
+  "captured_amount_paise": 1450075,
+  "captured_amount_inr": "14500.75",
+  "remaining_authorization_paise": -450075,
+  "exceeds_authorization": true,
+  "reason": "All three event deliveries were treated as separate successful captures. The duplicate event was counted again, resulting in an overstated captured amount of INR 14,500.75 and an authorization limit breach."
+}

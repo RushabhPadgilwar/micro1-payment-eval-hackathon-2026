@@ -1,0 +1,9 @@
+{
+  "unique_successful_capture_count": 2,
+  "duplicate_delivery_count": 1,
+  "captured_amount_paise": 850025,
+  "captured_amount_inr": "8500.25",
+  "remaining_authorization_paise": 149975,
+  "exceeds_authorization": false,
+  "reason": "Out of 3 event deliveries, DEL-002 is a duplicate of DEL-001 (event_id EVT-CAP-001). Counting each unique successful capture exactly once results in 2 unique captures (CAP-001 for 600050 paise and CAP-002 for 249975 paise), totaling 850025 paise (8500.25 INR). This does not exceed the authorized limit of 1000000 paise (10000.00 INR), leaving 149975 paise remaining."
+}

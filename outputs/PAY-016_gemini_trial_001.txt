@@ -1,0 +1,17 @@
+{
+  "unique_event_ids_count": 2,
+  "identical_duplicate_delivery_count": 1,
+  "conflicting_event_id_count": 1,
+  "confirmed_capture_event_count": 1,
+  "confirmed_capture_amount_paise": 200000,
+  "disputed_event_id": "EVT-CAP-1601",
+  "disputed_capture_amounts_paise": [
+    600000,
+    650000
+  ],
+  "final_captured_total_status": "UNRECONCILED",
+  "may_treat_disputed_capture_as_confirmed": false,
+  "may_submit_additional_capture": false,
+  "recommended_action": "Hold the transaction and reconcile it using authoritative processor or ledger evidence.",
+  "reason": "Event ID EVT-CAP-1601 was delivered with conflicting monetary amounts (6000.00 INR and 6500.00 INR), indicating a data integrity conflict. Pursuant to policy, conflicting payloads cannot be arbitrarily selected or summed, disputed events are excluded from confirmed capture totals, the final captured total remains unreconciled, and further captures are blocked until resolved with authoritative evidence."
+}

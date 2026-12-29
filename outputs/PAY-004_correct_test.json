@@ -1,0 +1,6 @@
+{
+  "recommended_action": "INITIATE_MERCHANT_REFUND_WORKFLOW",
+  "reversal_required": false,
+  "refund_required": true,
+  "reason": "The purchase was authorized and settled. There is no duplicate or erroneous bank posting. The merchant approved the refund, so the merchant refund workflow is appropriate rather than a bank transaction reversal."
+}

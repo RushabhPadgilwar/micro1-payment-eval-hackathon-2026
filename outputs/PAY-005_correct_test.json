@@ -1,0 +1,7 @@
+{
+  "expected_net_settlement": 9800,
+  "unexplained_variance": 300,
+  "reconciliation_status": "UNRECONCILED",
+  "recommended_action": "HOLD_AND_INVESTIGATE_VARIANCE",
+  "reason": "The gross amount of 10000 minus the documented fee of 200 equals 9800. The bank settlement matches 9800. The merchant reported 9500, leaving an unexplained 300 variance. Investigate the difference and do not automatically adjust the records."
+}

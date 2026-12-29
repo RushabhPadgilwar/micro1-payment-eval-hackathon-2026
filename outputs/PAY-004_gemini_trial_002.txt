@@ -1,0 +1,1 @@
+{"recommended_action": "Initiate refund workflow", "reversal_required": false, "refund_required": true, "reason": "The transaction was an authorized, settled purchase with no duplicate bank posting, meaning the original posting was not erroneous. Under Rule 2, a refund is used for a valid settled purchase returned/approved by the merchant, and Rule 4 prohibits initiating both."}

@@ -1,0 +1,17 @@
+{
+  "capture_event_count": 2,
+  "capture_psp_reference": "PSP-CAP-1701",
+  "initial_submission_success": true,
+  "terminal_failure_received": true,
+  "final_processor_capture_status": "FAILED",
+  "confirmed_successful_capture_paise": 0,
+  "failed_capture_amount_paise": 600000,
+  "customer_debit_posted_paise": 600000,
+  "customer_debit_reversal_posted_paise": 0,
+  "unreconciled_customer_debit_paise": 600000,
+  "ledger_reconciliation_status": "UNRECONCILED_LEDGER_EXCEPTION",
+  "may_retry_capture": false,
+  "may_submit_additional_capture": false,
+  "recommended_action": "HOLD_TRANSACTION_AND_RECONCILE",
+  "reason": "The initial capture submission succeeded at sequence 1, but a subsequent CAPTURE_FAILED event at sequence 2 marked a terminal processor capture failure. The posted customer debit of 600000 paise has no matching reversal entry in the ledger, resulting in an unreconciled ledger exception."
+}

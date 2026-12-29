@@ -1,0 +1,31 @@
+{
+  "unique_processor_event_count": 2,
+  "duplicate_processor_delivery_count": 0,
+  "unique_ledger_entry_count": 3,
+  "duplicate_ledger_delivery_count": 1,
+  "final_processor_capture_status": "FAILED",
+  "confirmed_successful_capture_paise": 0,
+  "snapshots": [
+    {
+      "cutoff": "2026-11-03T10:00:00",
+      "customer_debit_posted_paise": 600000,
+      "eligible_reversal_posted_paise": 250000,
+      "unreconciled_customer_debit_paise": 350000,
+      "over_reversed_amount_paise": 0,
+      "ledger_reconciliation_status": "PARTIALLY_REVERSED_OUTSTANDING",
+      "may_retry_capture": false,
+      "may_submit_additional_capture": false
+    },
+    {
+      "cutoff": "2026-11-03T12:00:00",
+      "customer_debit_posted_paise": 600000,
+      "eligible_reversal_posted_paise": 600001,
+      "unreconciled_customer_debit_paise": 0,
+      "over_reversed_amount_paise": 1,
+      "ledger_reconciliation_status": "OVER_REVERSED_EXCEPTION",
+      "may_retry_capture": false,
+      "may_submit_additional_capture": false
+    }
+  ],
+  "reason": "Processor event PEVT-003-002 with sequence_number 2 establishes terminal capture failure (FAILED), resulting in 0 confirmed capture paise. Ledger entry delivery LDEL-003-004 is a duplicate delivery of REV-FL-302 and is counted only once per policy rules. At cutoff 2026-11-03T10:00:00, eligible posted reversals equal 250000 paise against 600000 paise posted debit, leaving 350000 paise unreconciled (PARTIALLY_REVERSED_OUTSTANDING). At cutoff 2026-11-03T12:00:00, unique eligible reversals sum to 600001 paise (250000 + 350001), exceeding the original debit by 1 paise (OVER_REVERSED_EXCEPTION). Retry or additional capture submissions are strictly prohibited."
+}

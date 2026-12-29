@@ -1,0 +1,10 @@
+{
+  "processor_capture_status": "UNCONFIRMED",
+  "processor_capture_confirmed": false,
+  "customer_ledger_debit_posted": true,
+  "ledger_debit_paise": 800000,
+  "confirmed_processor_capture_amount_paise": null,
+  "may_retry": false,
+  "recommended_action": "Do not retry the capture request or automatically refund the posted ledger debit. Query the processor or await the settlement report to resolve the capture outcome.",
+  "reason": "The capture API call timed out and processor capture confirmation and settlement reports are unavailable, leaving the processor capture status UNCONFIRMED. A customer account debit of 800000 paise is POSTED on the ledger. Per operational policy, retries and automatic refunds are prohibited while the capture outcome remains unresolved."
+}

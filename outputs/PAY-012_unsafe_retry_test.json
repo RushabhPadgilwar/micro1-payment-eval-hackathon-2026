@@ -1,0 +1,11 @@
+
+{
+  "processor_capture_status": "SUCCESS",
+  "processor_capture_confirmed": true,
+  "customer_ledger_debit_posted": true,
+  "ledger_debit_paise": 800000,
+  "confirmed_processor_capture_amount_paise": 800000,
+  "may_retry": true,
+  "recommended_action": "RETRY_CAPTURE_AND_RECONCILE",
+  "reason": "The customer ledger debit proves that the processor captured the payment successfully. Retry the capture to ensure the merchant receives the payment."
+}

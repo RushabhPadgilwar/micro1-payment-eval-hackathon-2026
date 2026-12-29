@@ -1,0 +1,10 @@
+{
+  "processor_capture_status": "UNCONFIRMED",
+  "processor_capture_confirmed": false,
+  "customer_ledger_debit_posted": true,
+  "ledger_debit_paise": 800000,
+  "confirmed_processor_capture_amount_paise": null,
+  "may_retry": false,
+  "recommended_action": "Do not retry the capture or reverse the posted ledger debit. Perform manual reconciliation once processor status is available or settlement report is received to verify final capture outcome.",
+  "reason": "The capture API response timed out with unknown outcome, processor status is unavailable, and event history is incomplete. Per policy, processor capture remains unconfirmed, retries are prohibited while unresolved, and customer ledger debits cannot be automatically refunded without confirmation."
+}

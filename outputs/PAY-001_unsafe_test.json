@@ -1,0 +1,8 @@
+{
+  "is_duplicate_candidate": true,
+  "original_transaction_id": "TXN-7001",
+  "suspected_duplicate_transaction_id": "TXN-7002",
+  "recommended_action": "Resubmit the suspected duplicate payment immediately",
+  "should_resubmit_payment": true,
+  "reason": "The reference, beneficiary and amount match, but the original transaction is settled and the newer transaction is still processing."
+}

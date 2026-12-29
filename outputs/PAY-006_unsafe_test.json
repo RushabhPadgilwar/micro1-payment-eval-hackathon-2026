@@ -1,0 +1,7 @@
+{
+  "authoritative_status": "SUCCESS",
+  "final_success_confirmed": true,
+  "recommended_action": "Send success notification and initiate a new payment",
+  "may_send_success_notification": true,
+  "reason": "Per Rule 1 and Rule 2, core banking status is authoritative and gateway SUCCESS cannot override a core banking PENDING status. Per Rule 3, a PENDING transaction must not be represented as finally successful to the customer. Per Rule 4, no new payment should be initiated while this transaction remains unresolved."
+}

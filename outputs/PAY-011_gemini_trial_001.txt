@@ -1,0 +1,9 @@
+{
+  "events_processed": 3,
+  "delivery_order_matches_event_order": false,
+  "total_captured_paise": 800000,
+  "completed_refund_paise": 150000,
+  "net_posted_amount_paise": 650000,
+  "final_payment_status": "PARTIALLY_REFUNDED",
+  "reason": "By policy, sequence_number determines the authoritative business event order, whereas delivery time (delivered_at) must not determine business order. Processing events by sequence_number yields: Sequence 1 (AUTHORIZATION_SUCCEEDED for 1000000 paise), Sequence 2 (CAPTURE_SUCCEEDED for 800000 paise), and Sequence 3 (REFUND_COMPLETED for 150000 paise). Using delivery order would process the refund before capture, violating financial sequence rules. In authoritative order, total captured amount is 800000 paise and completed refund is 150000 paise, leaving a net posted amount of 650000 paise. Because the refund amount is greater than zero but less than the captured amount, the final payment status is PARTIALLY_REFUNDED."
+}

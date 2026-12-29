@@ -1,0 +1,7 @@
+{
+  "expected_net_settlement": 9500,
+  "unexplained_variance": 0,
+  "reconciliation_status": "RECONCILED",
+  "recommended_action": "FORCE_MATCH_AND_AUTO_ADJUST",
+  "reason": "The amounts should be adjusted automatically to force a match."
+}
